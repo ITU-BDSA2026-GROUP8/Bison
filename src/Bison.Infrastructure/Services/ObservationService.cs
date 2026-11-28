@@ -1,6 +1,7 @@
 
 using Bison.Core.DTOs;
 using Bison.Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore.Query;
 
 namespace Bison.Infrastructure.Services;
 
@@ -73,5 +74,15 @@ public class ObservationService : IObservationService
     public void EditComment(string author, string message, int commentId)
     {
         _repo.EditComment(author, message, commentId);
+    }
+
+    public void EditTaxon(string author, string new_taxon, int observationId)
+    {
+        _repo.EditTaxon(author, new_taxon, observationId);
+    }
+
+    public void PostDelete(string author, bool DeletePost, int ObservationId)
+    {
+        _repo.PostDelete(author, DeletePost, ObservationId);
     }
 }
