@@ -21,6 +21,19 @@
         </strong>
         @Model.Observation.Text
         <small>&mdash; @Model.Observation.Timestamp</small>
+
+        @if (User.Identity?.IsAuthenticated == true && Model.Observation.Author?.UserName == User.Identity.Name)
+        {
+            <form method="post">
+                <div class="postDelete">
+                    <div asp-validation-summary="All"></div>
+                    <input type="hidden" name="ObservationId" value="@Model.Observation.Id" />
+                    <input type="hidden" name="DeletePost" value="true" />
+                    <button type="submit">Delete post</button>
+                </div>
+            </form>
+        }
+
     </p>
 
     <p>ImageUrl: @Model.Observation.ImageUrl</p>
@@ -54,6 +67,16 @@
         <ul>
             <li>
                 @Model._Taxon.DanishVernacularName
+                @if (User.Identity?.IsAuthenticated == true && Model.Observation.Author?.UserName == User.Identity.Name)
+                {
+                    <form method="post">
+                        <div class="taxonEdit">
+                            <div asp-validation-summary="All"></div>
+                            <input asp-for="TaxonEdit" required />
+                            <button type="submit">Edit Taxon</button>
+                        </div>
+                    </form>
+                }
             </li>
         </ul>
     }
@@ -80,16 +103,20 @@
         <ul>
             @foreach (var comment in Model.Comments)
             {
-                <form method="post">
-                    <div class="commentEdit">
-                        <div asp-validation-summary="All"></div>
-                        <li>@comment.Text
-                        <input type="hidden" name="CommentId" value="@comment.Id" />
-                        <input asp-for="CommentEdit" required />
-                        <button type="submit">Edit Comment</button>
-                        </li>
-                    </div>
-                </form>
+                <li>
+                    @comment.Text
+                    @if (User.Identity?.IsAuthenticated == true && comment.Author == User.Identity.Name)
+                    {
+                        <form method="post">
+                            <div class="commentEdit">
+                                <div asp-validation-summary="All"></div>
+                                <input type="hidden" name="CommentId" value="@comment.Id" />
+                                <input asp-for="CommentEdit" required />
+                                <button type="submit">Edit Comment</button>
+                            </div>
+                        </form>
+                    }
+                </li>
             }
         </ul>
     }

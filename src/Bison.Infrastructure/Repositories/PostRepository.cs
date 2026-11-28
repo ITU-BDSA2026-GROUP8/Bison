@@ -40,7 +40,7 @@ public class PostRepository : IPostRepository
         foreach (Comment comment in com)
         {
             Console.WriteLine(comment.Author.UserName.ToString());
-            var temp = helper.createCommentDTO(comment.Text, comment.Id);
+            var temp = helper.createCommentDTO(comment.Text, comment.Id, comment.Author.UserName);
             commentDTOs.Add(temp);
         }
         return commentDTOs;
@@ -49,7 +49,7 @@ public class PostRepository : IPostRepository
     {
         var auth = _context.Authors;
         var Author = _context.Authors.FirstOrDefault(candidate => candidate.UserName == autho);
-        if(Author is not null) _context.Remove(Author);
+        if (Author is not null) _context.Remove(Author);
         _context.SaveChanges();
     }
     public PostDTO? GetObservation(int id)
@@ -167,12 +167,13 @@ public class PostRepository : IPostRepository
         var obs = _context.Observations
            .Include(observation => observation.Author)
            .Include(observation => observation.Comments)
+           .ThenInclude(comment => comment.Author)
            .FirstOrDefault(observation => observation.Id == Id);
 
         if (obs == null) return DTOList;
         foreach (Comment comment in obs.Comments)
         {
-            var temp = helper.createCommentDTO(comment.Text, comment.Id);
+            var temp = helper.createCommentDTO(comment.Text, comment.Id, comment.Author.UserName);
             DTOList.Add(temp);
         }
         return DTOList;
@@ -192,13 +193,36 @@ public class PostRepository : IPostRepository
     }
     public void EditComment(string author, string message, int commentId)
     {
-        var postAuthor = _context.Authors.FirstOrDefault(candidate => candidate.UserName == author);
-        if (postAuthor is null) return;
-
-        Comment? com = _context.Comments.FirstOrDefault(candidate => candidate.Id == commentId && candidate.Author.UserName == postAuthor.UserName);
+        Comment? com = _context.Comments
+            .FirstOrDefault(candidate => candidate.Id == commentId && candidate.Author.UserName == author);
         if (com is null) return;
 
         com.Text = message;
+        _context.SaveChanges();
+    }
+    public void EditTaxon(string author, string new_taxon, int observationId)
+    {
+        if (string.IsNullOrWhiteSpace(new_taxon)) return;
+
+        Observation? observation = _context.Observations
+            .FirstOrDefault(candidate => candidate.Id == observationId && candidate.Author.UserName == author);
+        Taxon? taxon = _context.taxons
+            .FirstOrDefault(candidate => candidate.DanishVernacularName.ToLower() == new_taxon.Trim().ToLower());
+        if (observation is null || taxon is null) return;
+
+        observation.Taxon = taxon;
+        _context.SaveChanges();
+    }
+
+    public void PostDelete(string author, bool DeletePost, int ObservationId)
+    {
+        if (!DeletePost) return;
+
+        Observation? observation = _context.Observations
+            .FirstOrDefault(candidate => candidate.Id == ObservationId && candidate.Author.UserName == author);
+        if (observation is null) return;
+
+        _context.Observations.Remove(observation);
         _context.SaveChanges();
     }
 }

@@ -28,6 +28,16 @@ public class ObservationModel : PageModel
     [BindProperty]
     public int CommentId { get; set; }
 
+    [BindProperty]
+    [StringLength(25)]
+    public string? TaxonEdit { get; set; } = string.Empty;
+
+    [BindProperty]
+    public bool DeletePost { get; set; }
+
+    [BindProperty]
+    public int ObservationId { get; set; }
+
     public PostDTO Observation { get; private set; } = null!;
     public List<CommentDTO> Comments { get; private set; } = [];
     public TaxonDTO? _Taxon;
@@ -53,11 +63,20 @@ public class ObservationModel : PageModel
         if (User.Identity?.IsAuthenticated != true)
             return Challenge();
 
+        if (DeletePost)
+        {
+            _observationService.PostDelete(User.Identity.Name!, DeletePost, ObservationId);
+            return RedirectToPage("/Public");
+        }
+
         if (!ModelState.IsValid)
             return RedirectToPage();
 
 
-        if (string.IsNullOrWhiteSpace(Message) && string.IsNullOrWhiteSpace(Comment) && string.IsNullOrWhiteSpace(CommentEdit))
+        if (string.IsNullOrWhiteSpace(Message) &&
+            string.IsNullOrWhiteSpace(Comment) &&
+            string.IsNullOrWhiteSpace(CommentEdit) &&
+            string.IsNullOrWhiteSpace(TaxonEdit))
         {
             ModelState.AddModelError(string.Empty, "Enter a taxon or comment.");
 
@@ -65,9 +84,12 @@ public class ObservationModel : PageModel
         }
         if (!string.IsNullOrWhiteSpace(Message)) _observationService.StoreProposal(id, Message);
 
-        if (!string.IsNullOrWhiteSpace(Comment)) _observationService.StoreComment(Environment.UserName, Comment, id);
+        if (!string.IsNullOrWhiteSpace(Comment)) _observationService.StoreComment(User.Identity.Name, Comment, id);
 
-        if (!string.IsNullOrWhiteSpace(CommentEdit)) _observationService.EditComment(Environment.UserName, CommentEdit, CommentId);
+        if (!string.IsNullOrWhiteSpace(CommentEdit)) _observationService.EditComment(User.Identity.Name, CommentEdit, CommentId);
+
+        if (!string.IsNullOrWhiteSpace(TaxonEdit))
+            _observationService.EditTaxon(User.Identity.Name!, TaxonEdit, id);
 
         return RedirectToPage();
     }
