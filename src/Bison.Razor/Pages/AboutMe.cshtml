@@ -54,15 +54,19 @@
                                 <p>
                                     @comment.Text    
                                     <a href="/ob/@comment.Id">View observation details</a>
+                                    <small>&mdash; @comment.TimeStamp</small>
+
                                 </p>
                             </li>
                         }
                     }
                      <form method="post" asp-route-id="@User.Identity.ToString()" asp-area="Identity">
-                    <button type="delete" class="btn btn-sm btn-danger">
+                        <input type="checkbox" asp-for="Anonymisize"/>
+                        <label asp-for="Anonymisize">Anonymisize</label>
+                          <button type="delete" class="btn btn-sm btn-danger">
                         Delete User
                     </button>
-                </form>
+                    </form>
 
 
 

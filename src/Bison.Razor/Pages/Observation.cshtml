@@ -103,20 +103,16 @@
         <ul>
             @foreach (var comment in Model.Comments)
             {
-                <li>
-                    @comment.Text
-                    @if (User.Identity?.IsAuthenticated == true && comment.Author == User.Identity.Name)
-                    {
-                        <form method="post">
-                            <div class="commentEdit">
-                                <div asp-validation-summary="All"></div>
-                                <input type="hidden" name="CommentId" value="@comment.Id" />
-                                <input asp-for="CommentEdit" required />
-                                <button type="submit">Edit Comment</button>
-                            </div>
-                        </form>
-                    }
-                </li>
+                <form method="post">
+                    <div class="commentEdit">
+                        <div asp-validation-summary="All"></div>
+                        <li>@comment.Text
+                        <input type="hidden" name="CommentId" value="@comment.Id" />
+                        <input asp-for="CommentEdit" required />
+                        <button type="submit">Edit Comment</button>
+                        </li>
+                    </div>
+                </form>
             }
         </ul>
     }

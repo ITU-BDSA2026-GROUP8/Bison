@@ -22,4 +22,6 @@ public interface IPostRepository
     public void DeleteCommentsFromAuthor(string author);
     public void DeleteAuthor(string author);
     public void PostDelete(string author, bool DeletePost, int ObservationId);
+    public void AnonimisizeAuthor(string author);
+
 }

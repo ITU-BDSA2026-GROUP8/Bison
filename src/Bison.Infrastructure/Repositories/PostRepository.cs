@@ -1,4 +1,5 @@
 
+using System.IO.Pipes;
 using Bison.Core.DTOs;
 using Bison.Core.Models;
 using Microsoft.EntityFrameworkCore;
@@ -39,8 +40,7 @@ public class PostRepository : IPostRepository
         .Where(comment => comment.Author.UserName == author);
         foreach (Comment comment in com)
         {
-            Console.WriteLine(comment.Author.UserName.ToString());
-            var temp = helper.createCommentDTO(comment.Text, comment.Id, comment.Author.UserName);
+            var temp = helper.createCommentDTO(comment.Text, comment.Id,comment.Author.UserName,comment.Timestamp.ToString());
             commentDTOs.Add(temp);
         }
         return commentDTOs;
@@ -52,6 +52,44 @@ public class PostRepository : IPostRepository
         if (Author is not null) _context.Remove(Author);
         _context.SaveChanges();
     }
+    public void AnonimisizeAuthor(string author)
+    {
+        var authors=_context.Authors;
+        var obs =_context.Observations
+        .Include(observation => observation.Author)
+        .Where(observation => observation.Author.UserName == author);
+        var coms= _context.Comments            
+        .Include(comment => comment.Author)
+        .Where(comment => comment.Author.UserName == author);
+        Author AnonymousAuthor=new Author();
+    foreach(Author author1 in authors)
+        {
+            if (author1.UserName == "anonymous")
+            {
+                AnonymousAuthor=author1;
+                break;
+            }
+        }
+        if (AnonymousAuthor.UserName== "anonymous")
+        {
+            AnonymousAuthor.UserName="anonymous";
+        }
+        foreach(Observation ob in obs)
+        {
+            if(ob.Author.UserName==author){
+                ob.Author=AnonymousAuthor;
+            }
+        }
+        foreach(Comment com in coms)
+        {
+            if(com.Author.UserName==author){
+                com.Author=AnonymousAuthor;
+            }
+        }
+        _context.SaveChanges();
+    }
+ 
+    
     public PostDTO? GetObservation(int id)
     {
         var obs = _context.Observations
@@ -171,10 +209,15 @@ public class PostRepository : IPostRepository
            .FirstOrDefault(observation => observation.Id == Id);
 
         if (obs == null) return DTOList;
-        foreach (Comment comment in obs.Comments)
+        var coms =_context.Comments
+        .Include(Comment=>Comment.Author)
+        .Where(Comment=>Comment.Observation==obs);
+
+        foreach (Comment comment in coms)
         {
-            var temp = helper.createCommentDTO(comment.Text, comment.Id, comment.Author.UserName);
+            var temp = helper.createCommentDTO(comment.Text, comment.Id,comment.Author.UserName,comment.Timestamp.ToString());
             DTOList.Add(temp);
+            
         }
         return DTOList;
     }
