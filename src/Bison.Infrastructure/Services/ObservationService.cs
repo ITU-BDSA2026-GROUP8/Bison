@@ -75,12 +75,20 @@ public class ObservationService : IObservationService
     {
         _repo.EditComment(author, message, commentId);
     }
+    public void DeleteComment(string User, bool DeleteComment, int CommentId)
+    {
+        _repo.DeleteComment(User, DeleteComment, CommentId);
+    }
 
     public void EditTaxon(string author, string new_taxon, int observationId)
     {
         _repo.EditTaxon(author, new_taxon, observationId);
     }
 
+    public void EditPost(string User, string PostEdit, int PostId)
+    {
+        _repo.EditPost(User, PostEdit, PostId);
+    }
     public void PostDelete(string author, bool DeletePost, int ObservationId)
     {
         _repo.PostDelete(author, DeletePost, ObservationId);

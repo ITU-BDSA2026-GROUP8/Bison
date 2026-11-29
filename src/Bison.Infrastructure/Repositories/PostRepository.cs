@@ -243,6 +243,17 @@ public class PostRepository : IPostRepository
         com.Text = message;
         _context.SaveChanges();
     }
+    public void DeleteComment(string User, bool DeleteComment, int CommentId)
+    {
+        if (!DeleteComment) return;
+
+        Comment? com = _context.Comments
+            .FirstOrDefault(candidate => candidate.Id == CommentId && candidate.Author.UserName == User);
+        if (com is null) return;
+
+        _context.Comments.Remove(com);
+        _context.SaveChanges();
+    }
     public void EditTaxon(string author, string new_taxon, int observationId)
     {
         if (string.IsNullOrWhiteSpace(new_taxon)) return;
@@ -255,6 +266,16 @@ public class PostRepository : IPostRepository
 
         observation.Taxon = taxon;
         _context.SaveChanges();
+    }
+
+    public void EditPost(string User, string PostEdit, int PostId)
+    {
+        Observation? observation = _context.Observations
+            .FirstOrDefault(candidate => candidate.Id == PostId && candidate.Author.UserName == User);
+        if (observation is null) return;
+
+        observation.Text = PostEdit;
+        _context.SaveChanges();        
     }
 
     public void PostDelete(string author, bool DeletePost, int ObservationId)

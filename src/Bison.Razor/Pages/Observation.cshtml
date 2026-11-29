@@ -24,14 +24,24 @@
 
         @if (User.Identity?.IsAuthenticated == true && Model.Observation.Author?.UserName == User.Identity.Name)
         {
-            <form method="post">
-                <div class="postDelete">
-                    <div asp-validation-summary="All"></div>
-                    <input type="hidden" name="ObservationId" value="@Model.Observation.Id" />
-                    <input type="hidden" name="DeletePost" value="true" />
-                    <button type="submit">Delete post</button>
-                </div>
-            </form>
+            <div class="post-actions" style="display: flex; flex-direction: row; align-items: flex-start; gap: 8px;">
+                <form method="post">
+                    <div class="postEdit'">
+                        <div asp-validation-summary="All"></div>
+                        <input type="hidden" name="ObservationId" value="@Model.Observation.Id" />
+                        <input asp-for="EditPost" required />
+                        <button type="submit">Edit post</button>
+                    </div>
+                </form>
+                <form method="post">
+                    <div class="postDelete">
+                        <div asp-validation-summary="All"></div>
+                        <input type="hidden" name="ObservationId" value="@Model.Observation.Id" />
+                        <input type="hidden" name="DeletePost" value="true" />
+                        <button type="submit">Delete post</button>
+                    </div>
+                </form>
+            </div>
         }
 
     </p>
@@ -42,7 +52,7 @@
     {
         <img src="@Model.Observation.ImageUrl" alt="Animal picture" style="max-width:500px;height:auto;" />
     
-        <p>Image License: @Model.Observation.ImageLicense</p>
+        <p>Image License: @Model.Observation.ImageLicense : @Model.Observation.Author</p>
     }
 
     @if (Model._Taxon == null)
@@ -90,7 +100,6 @@
     {
         <form method="post">
             <div class="observationbox">
-                <h3>What did you see, @(User.Identity.Name)?</h3>
                 <div asp-validation-summary="All"></div>
                 <label asp-for="Comment"></label>
                 <input asp-for="Comment" required />
@@ -103,16 +112,28 @@
         <ul>
             @foreach (var comment in Model.Comments)
             {
-                <form method="post">
-                    <div class="commentEdit">
-                        <div asp-validation-summary="All"></div>
-                        <li>@comment.Text
-                        <input type="hidden" name="CommentId" value="@comment.Id" />
-                        <input asp-for="CommentEdit" required />
-                        <button type="submit">Edit Comment</button>
-                        </li>
+                <li>@comment.Author : @comment.Text : at @comment.TimeStamp</li>
+                @if (User.Identity?.IsAuthenticated == true && comment.Author == User.Identity.Name)
+                {
+                    <div class="comment-actions" style="display: flex; flex-direction: row; align-items: flex-start; gap: 8px;">
+                        <form method="post">
+                            <div class="commentEdit">
+                                <div asp-validation-summary="All"></div>
+                                <input type="hidden" name="CommentId" value="@comment.Id" />
+                                <input asp-for="CommentEdit" required />
+                                <button type="submit">Edit Comment</button>
+                            </div>
+                        </form>
+                        <form method="post">
+                            <div class="commentDelete">
+                                <div asp-validation-summary="All"></div>
+                                <input type="hidden" name="CommentId" value="@comment.Id" />
+                                <input type="hidden" name="DeleteComment" value="true" />
+                                <button type="submit">Delete Comment</button>
+                            </div>
+                        </form>
                     </div>
-                </form>
+                }
             }
         </ul>
     }
