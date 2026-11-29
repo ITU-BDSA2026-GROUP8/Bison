@@ -1,5 +1,5 @@
 body {
-  background: #eccaca;
+  background: #006aff;
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 14px;
 }
@@ -17,19 +17,19 @@ input[type="text"],
 input[type="tel"],
 input[type="password"] {
     background: white;
-    border: 1px solid #e6c0bf;
+    border: 1px solid #006aff;
     padding: 2px;
     font-family: 'Trebuchet MS', sans-serif;
     font-size: 14px;
     border-radius: 2px;
     -moz-border-radius: 2px;
     -webkit-border-radius: 2px;
-    color: #571010;
+    color: #003e94;
 }
 
 input[type="submit"] {
-  background: #571010;
-  border: 1px solid #3b0707;
+  background: #003e94;
+  border: 1px solid #002a66;
   padding: 1px 3px;
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 14px;
@@ -42,18 +42,18 @@ input[type="submit"] {
 
 div.page {
   background: white;
-  border: 1px solid #cc6e6e;
+  border: 1px solid #003e94;
   width: 700px;
   margin: 30px auto;
 }
 
 div.page > h1 {
-  background: #cc6e6e;
+  background: #003e94;
   margin: 0;
   padding: 10px 14px;
   color: white;
   letter-spacing: 1px;
-  text-shadow: 0 0 3px #772424;
+  text-shadow: 0 0 3px #003e94;
   font-weight: normal;
   font-size: 80px;
 }
@@ -96,7 +96,7 @@ div.page div.navigation form button {
 
 div.page h2 {
   margin: 0 0 15px 0;
-  color: #571010;
+  color: #003e94;
   text-shadow: 0 1px 2px #ccc;
 }
 
@@ -156,7 +156,7 @@ div.page div.observationbox {
   margin: 10px 0;
   padding: 5px;
   background: #F0FAF9;
-  border: 1px solid #e29494;
+  border: 1px solid #006aff;
   border-radius: 2px;
   -moz-border-radius: 5px;
   -webkit-border-radius: 5px;
@@ -165,7 +165,7 @@ div.page div.observationbox {
 div.page div.observationbox h3 {
   margin: 0;
   font-size: 1em;
-  color: #7e2c2c;
+  color: #0051c3;
 }
 
 div.page div.observationbox p {
@@ -186,7 +186,7 @@ div.message {
   margin: 10px 10px 0 10px;
 
   background: #f3b9b9;
-  border: 1px solid #ce8181;
+  border: 1px solid #0051c3;
   border-radius: 2px;
   -moz-border-radius: 2px;
   -webkit-border-radius: 2px;
@@ -196,7 +196,7 @@ div.message {
 
 ul.message li {
   background: #f3b9b9;
-  border: 1px solid #ce8181;
+  border: 1px solid #0051c3;
   border-radius: 2px;
   -moz-border-radius: 2px;
   -webkit-border-radius: 2px;
@@ -207,7 +207,7 @@ ul.message li {
 div.error {
   margin: 10px 0;
   background: #FAE4E4;
-  border: 1px solid #DD6F6F;
+  border: 1px solid #0051c3;
   border-radius: 2px;
   -moz-border-radius: 2px;
   -webkit-border-radius: 2px;
@@ -251,7 +251,7 @@ form * {
 }
 
 button {
-    background-color: #cc6e6e;
+    background-color: #0051c3;
     border: none;
     color: white;
     padding: 8px 16px;
@@ -261,7 +261,7 @@ button {
 }
 
 button:hover {
-    background-color: #8b4949;
+    background-color: #003e94;
 }
 
 .page-button {
@@ -273,7 +273,7 @@ ul.nav {
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #cc6e6e;
+    background-color: #0051c3;
 }
 
 ul.nav li {
@@ -289,7 +289,7 @@ ul.nav li a {
 }
 
 ul.nav li a:hover {
-    background-color: #8b4949;
+    background-color: #0051c3;
 }
 
 .pagination {
