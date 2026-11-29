@@ -24,6 +24,8 @@ public class ObservationModel : PageModel
     [BindProperty]
     [StringLength(100)]
     public string? CommentEdit { get; set; } = string.Empty;
+    [BindProperty]
+    public bool DeleteComment { get; set; }
 
     [BindProperty]
     public int CommentId { get; set; }
@@ -31,6 +33,9 @@ public class ObservationModel : PageModel
     [BindProperty]
     [StringLength(25)]
     public string? TaxonEdit { get; set; } = string.Empty;
+    [BindProperty]
+    [StringLength(100)]
+    public string? EditPost { get; set; } = string.Empty;
 
     [BindProperty]
     public bool DeletePost { get; set; }
@@ -68,6 +73,10 @@ public class ObservationModel : PageModel
             _observationService.PostDelete(User.Identity.Name!, DeletePost, ObservationId);
             return RedirectToPage("/Public");
         }
+        if (DeleteComment)
+        {
+            _observationService.DeleteComment(User.Identity.Name!, DeleteComment, CommentId);
+        }
 
         if (!ModelState.IsValid)
             return RedirectToPage();
@@ -76,7 +85,8 @@ public class ObservationModel : PageModel
         if (string.IsNullOrWhiteSpace(Message) &&
             string.IsNullOrWhiteSpace(Comment) &&
             string.IsNullOrWhiteSpace(CommentEdit) &&
-            string.IsNullOrWhiteSpace(TaxonEdit))
+            string.IsNullOrWhiteSpace(TaxonEdit) &&
+            string.IsNullOrWhiteSpace(EditPost))
         {
             ModelState.AddModelError(string.Empty, "Enter a taxon or comment.");
 
@@ -90,6 +100,8 @@ public class ObservationModel : PageModel
 
         if (!string.IsNullOrWhiteSpace(TaxonEdit))
             _observationService.EditTaxon(User.Identity.Name!, TaxonEdit, id);
+
+        if (!string.IsNullOrWhiteSpace(EditPost)) _observationService.EditPost(User.Identity.Name!, EditPost, ObservationId);
 
         return RedirectToPage();
     }

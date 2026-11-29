@@ -17,10 +17,12 @@ public interface IPostRepository
     public void DeleteObservationsFromAuthor(string Author);
     public void StoreComment(string author, string message, int Oid);
     public void EditComment(string author, string message, int commentId);
+    public void DeleteComment(string User, bool DeleteComment, int CommentId);
     public void EditTaxon(string author, string new_taxon, int observationId);
     public void StoreProposal(int id, string name);
     public void DeleteCommentsFromAuthor(string author);
     public void DeleteAuthor(string author);
+    public void EditPost(string User, string PostEdit, int PostId);
     public void PostDelete(string author, bool DeletePost, int ObservationId);
     public void AnonimisizeAuthor(string author);
 
