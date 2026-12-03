@@ -30,20 +30,19 @@
                         <div asp-validation-summary="All"></div>
                         <input type="hidden" name="ObservationId" value="@Model.Observation.Id" />
                         <input asp-for="EditPost" required />
-                        <button type="submit">Edit post</button>
+                        <button onclick="return confirm('Are you sure you want to edit this?');">Edit post</button>
                     </div>
                 </form>
                 <form method="post">
                     <div class="postDelete">
                         <div asp-validation-summary="All"></div>
                         <input type="hidden" name="ObservationId" value="@Model.Observation.Id" />
+                        <button onclick="return confirm('Are you sure you want to delete this?');">Delete post</button>
                         <input type="hidden" name="DeletePost" value="true" />
-                        <button type="submit">Delete post</button>
                     </div>
                 </form>
             </div>
         }
-
     </p>
 
     <p>ImageUrl: @Model.Observation.ImageUrl</p>
@@ -83,7 +82,7 @@
                         <div class="taxonEdit">
                             <div asp-validation-summary="All"></div>
                             <input asp-for="TaxonEdit" required />
-                            <button type="submit">Edit Taxon</button>
+                            <button onclick="return confirm('Are you sure you want to edit this?');">Edit Taxon</button>
                         </div>
                     </form>
                 }
@@ -109,36 +108,46 @@
     }
     @if (Model.Comments.Count > 0)
     {
-        <ul>
+        <ul id="messagelist" class="observations">
             @foreach (var comment in Model.Comments)
             {
-                <li>@comment.Author : @comment.Text : at @comment.TimeStamp</li>
-                @if (User.Identity?.IsAuthenticated == true && comment.Author == User.Identity.Name)
-                {
-                    <div class="comment-actions" style="display: flex; flex-direction: row; align-items: flex-start; gap: 8px;">
-                        <form method="post">
-                            <div class="commentEdit">
-                                <div asp-validation-summary="All"></div>
-                                <input type="hidden" name="CommentId" value="@comment.Id" />
-                                <input asp-for="CommentEdit" required />
-                                <button type="submit">Edit Comment</button>
-                            </div>
-                        </form>
-                        <form method="post">
-                            <div class="commentDelete">
-                                <div asp-validation-summary="All"></div>
-                                <input type="hidden" name="CommentId" value="@comment.Id" />
-                                <input type="hidden" name="DeleteComment" value="true" />
-                                <button type="submit">Delete Comment</button>
-                            </div>
-                        </form>
-                    </div>
+                <li>
+                    <p>
+                        <strong>
+                            <a href="/@comment.Author">@comment.Author</a>
+                        </strong>
+                        @comment.Text
+                        <small>&mdash; @comment.TimeStamp</small>
+
+                        @if (User.Identity?.IsAuthenticated == true && comment.Author == User.Identity.Name)
+                        {
+                            <div class="comment-actions" style="display: flex; flex-direction: row; align-items: flex-start; gap: 8px;">
+                                <form method="post">
+                                    <div class="commentEdit">
+                                        <div asp-validation-summary="All"></div>
+                                        <input type="hidden" name="CommentId" value="@comment.Id" />
+                                        <input asp-for="CommentEdit" required />
+                                        <button onclick="return confirm('Are you sure you want to edit this?');">Edit Comment</button>
+                                    </div>
+                                </form>
+                                <form method="post">
+                                    <div class="commentDelete">
+                                        <div asp-validation-summary="All"></div>
+                                        <input type="hidden" name="CommentId" value="@comment.Id" />
+                                        <input type="hidden" name="DeleteComment" value="true" />
+                                        <button onclick="return confirm('Are you sure you want to delete this?');">Delete
+                                            Comment</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            }
+                        </p>
+                    </li>
                 }
-            }
-        </ul>
-    }
+            </ul>
+        }
     else
-    {
-        <em>There are no comments for this observation yet.</em>
-    }
-</div>
+        {
+            <em>There are no comments for this observation yet.</em>
+        }
+    </div>
