@@ -1,11 +1,8 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Bison.Core.Models;
 using Bison.Core.DTOs;
 using Bison.Infrastructure.Services;
 using System.ComponentModel.DataAnnotations;
-
 
 namespace Bison.Razor.Pages;
 
@@ -14,15 +11,15 @@ public class ObservationModel : PageModel
     private readonly IObservationService _observationService;
 
     [BindProperty]
-    [StringLength(100)]
+    [StringLength(25)]
     public string? Message { get; set; } = string.Empty;
 
     [BindProperty]
-    [StringLength(100)]
+    [StringLength(150)]
     public string? Comment { get; set; } = string.Empty;
 
     [BindProperty]
-    [StringLength(100)]
+    [StringLength(150)]
     public string? CommentEdit { get; set; } = string.Empty;
     [BindProperty]
     public bool DeleteComment { get; set; }
@@ -34,7 +31,7 @@ public class ObservationModel : PageModel
     [StringLength(25)]
     public string? TaxonEdit { get; set; } = string.Empty;
     [BindProperty]
-    [StringLength(100)]
+    [StringLength(150)]
     public string? EditPost { get; set; } = string.Empty;
 
     [BindProperty]
