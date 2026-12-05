@@ -21,6 +21,10 @@
         </strong>
         @Model.Observation.Text
         <small>&mdash; @Model.Observation.Timestamp</small>
+        @if (Model.Observation.Edited)
+        {
+            <a> Edited</a>
+        }
 
         @if (User.Identity?.IsAuthenticated == true && Model.Observation.Author?.UserName == User.Identity.Name)
         {
@@ -63,8 +67,8 @@
                 <div class="observationbox">
                     <h3>What did you see, @(User.Identity.Name)?</h3>
                     <div asp-validation-summary="All"></div>
-                    <label asp-for="Message"></label>
-                    <input asp-for="Message" required />
+                    <label asp-for="Taxon"></label>
+                    <input asp-for="Taxon" required />
                     <button type="submit">Post proposal</button>
                 </div>
             </form>
@@ -118,6 +122,10 @@
                         </strong>
                         @comment.Text
                         <small>&mdash; @comment.TimeStamp</small>
+                        @if (comment.Edited)
+                        {
+                            <a> Edited</a>
+                        }
 
                         @if (User.Identity?.IsAuthenticated == true && comment.Author == User.Identity.Name)
                         {

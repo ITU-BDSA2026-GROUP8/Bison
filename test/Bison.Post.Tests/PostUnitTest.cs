@@ -44,13 +44,17 @@ public class PostUnitTest
         testDTO.Author = testAuthor;
         testDTO.Timestamp = testDate;
         testDTO.ImageUrl = null;
+        testDTO.Edited = false;
 
-        var DTOMadeWithMethod = DTOhelper.createPostDTO("This is a test", testAuthor,new DateTime(2004,9,26),2,null,null);
+        var DTOMadeWithMethod = DTOhelper.createPostDTO("This is a test", testAuthor,new DateTime(2004,9,26),2,null,null,false);
 
         Assert.Equal(testDTO.Id, DTOMadeWithMethod.Id);
         Assert.Equal(testDTO.Author,DTOMadeWithMethod.Author);    
         Assert.Equal(testDTO.Text,DTOMadeWithMethod.Text);
         Assert.Equal(testDTO.Timestamp,DTOMadeWithMethod.Timestamp);
+        Assert.Equal(testDTO.Edited,DTOMadeWithMethod.Edited);
+
+
     }
     [Fact]
     public async Task CommentDTOGetsMadeCorrectly()
@@ -61,14 +65,15 @@ public class PostUnitTest
         testDTO.Id = 1;
         testDTO.Author="Test author";
         testDTO.TimeStamp="27/11/2026";
+        testDTO.Edited=false;
 
-        var DTOMadeWithMethod = DTOhelper.createCommentDTO("This is a comment for a test",1,"Test author","27/11/2026");
+        var DTOMadeWithMethod = DTOhelper.createCommentDTO("This is a comment for a test",1,"Test author","27/11/2026", true);
 
         Assert.Equal(testDTO.Text, DTOMadeWithMethod.Text);
         Assert.Equal(testDTO.Id,DTOMadeWithMethod.Id);
         Assert.Equal(testDTO.Author,DTOMadeWithMethod.Author);
         Assert.Equal(testDTO.TimeStamp,DTOMadeWithMethod.TimeStamp);
-
+        Assert.Equal(testDTO.Edited,DTOMadeWithMethod.Edited);
     }
     [Fact]
     public async Task TaxonDTOGetMadeCorrectly()

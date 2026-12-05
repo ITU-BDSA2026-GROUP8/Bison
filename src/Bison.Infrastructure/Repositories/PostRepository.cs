@@ -24,7 +24,7 @@ public class PostRepository : IPostRepository
         foreach (Observation observation in obs)
         {
             var temp = helper.createPostDTO(observation.Text, observation.Author,
-            observation.Timestamp, observation.Id, observation.ImageUrl, observation.ImageLicense);
+            observation.Timestamp, observation.Id, observation.ImageUrl, observation.ImageLicense, observation.Edited);
             DTOList.Add(temp);
         }
 
@@ -38,7 +38,7 @@ public class PostRepository : IPostRepository
         .Where(comment => comment.Author.UserName == author);
         foreach (Comment comment in com)
         {
-            var temp = helper.createCommentDTO(comment.Text, comment.Id, comment.Author.UserName, comment.Timestamp.ToString());
+            var temp = helper.createCommentDTO(comment.Text, comment.Id, comment.Author.UserName, comment.Timestamp.ToString(), comment.Edited);
             commentDTOs.Add(temp);
         }
         return commentDTOs;
@@ -97,7 +97,7 @@ public class PostRepository : IPostRepository
            .FirstOrDefault(observation => observation.Id == id);
 
         if (obs == null) return null;
-        var temp = helper.createPostDTO(obs.Text, obs.Author, obs.Timestamp, obs.Id, obs.ImageUrl, obs.ImageLicense);
+        var temp = helper.createPostDTO(obs.Text, obs.Author, obs.Timestamp, obs.Id, obs.ImageUrl, obs.ImageLicense, obs.Edited);
         return temp;
     }
     public List<PostDTO> GetObservationsFromAuthor(string author, int page)
@@ -113,7 +113,7 @@ public class PostRepository : IPostRepository
         foreach (Observation observation in obs)
         {
             var temp = helper.createPostDTO(observation.Text, observation.Author,
-            observation.Timestamp, observation.Id, observation.ImageUrl, observation.ImageLicense);
+            observation.Timestamp, observation.Id, observation.ImageUrl, observation.ImageLicense,observation.Edited);
             DTOList.Add(temp);
         }
         return DTOList;
@@ -214,7 +214,7 @@ public class PostRepository : IPostRepository
 
         foreach (Comment comment in coms)
         {
-            var temp = helper.createCommentDTO(comment.Text, comment.Id, comment.Author.UserName, comment.Timestamp.ToString());
+            var temp = helper.createCommentDTO(comment.Text, comment.Id, comment.Author.UserName, comment.Timestamp.ToString(), comment.Edited);
             DTOList.Add(temp);
 
         }
@@ -240,6 +240,7 @@ public class PostRepository : IPostRepository
         if (com is null) return;
 
         com.Text = message;
+        com.Edited = true;
         _context.SaveChanges();
     }
     public void DeleteComment(string User, bool DeleteComment, int CommentId)
@@ -274,6 +275,7 @@ public class PostRepository : IPostRepository
         if (observation is null) return;
 
         observation.Text = PostEdit;
+        observation.Edited = true;
         _context.SaveChanges();
     }
     public void PostDelete(string User, bool DeletePost, int ObservationId)

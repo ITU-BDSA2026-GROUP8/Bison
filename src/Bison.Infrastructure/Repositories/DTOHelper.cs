@@ -6,7 +6,7 @@ namespace Bison.Infrastructure.Repositories;
 
 public class DTOHelper
 {
-    public PostDTO createPostDTO(string text, Author author, DateTime timeStamp, int id, string? imageUrl, string? imageLicense)
+    public PostDTO createPostDTO(string text, Author author, DateTime timeStamp, int id, string? imageUrl, string? imageLicense, bool Edited)
     {
         var DTO = new PostDTO();
         DTO.Author = author;
@@ -15,16 +15,18 @@ public class DTOHelper
         DTO.Id = id;
         DTO.ImageUrl = imageUrl;
         DTO.ImageLicense = imageLicense;
+        DTO.Edited = Edited;
         return DTO;
     }
 
-    public CommentDTO createCommentDTO(string text, int Id,string author,string timeStamp)
+    public CommentDTO createCommentDTO(string text, int Id,string author,string timeStamp, bool Edited)
     {
         var CDTO = new CommentDTO();
         CDTO.Text = text;
         CDTO.Id = Id;
         CDTO.Author=author;
         CDTO.TimeStamp=timeStamp;
+        CDTO.Edited=Edited;
         return CDTO;
     }
 
