@@ -24,6 +24,10 @@
                         </strong>
                         @ob.Text
                         <small>&mdash; @ob.Timestamp</small>
+                        @if (ob.Edited)
+                        {
+                            <a> Edited</a>
+                        }
                         <a href="/ob/@ob.Id">View observation details</a>
                     </p>
                 </li>

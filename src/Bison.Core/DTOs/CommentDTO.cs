@@ -7,4 +7,5 @@ public class CommentDTO
     public int Id { get; set; }
     public string Author {get;set;} =string.Empty;
     public string TimeStamp {get;set;}=string.Empty;
+    public bool Edited {get;set;}
 }
