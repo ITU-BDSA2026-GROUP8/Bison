@@ -12,7 +12,7 @@ public class ObservationModel : PageModel
 
     [BindProperty]
     [StringLength(25)]
-    public string? Message { get; set; } = string.Empty;
+    public string? Taxon { get; set; } = string.Empty;
 
     [BindProperty]
     [StringLength(150)]
@@ -79,7 +79,7 @@ public class ObservationModel : PageModel
             return RedirectToPage();
 
 
-        if (string.IsNullOrWhiteSpace(Message) &&
+        if (string.IsNullOrWhiteSpace(Taxon) &&
             string.IsNullOrWhiteSpace(Comment) &&
             string.IsNullOrWhiteSpace(CommentEdit) &&
             string.IsNullOrWhiteSpace(TaxonEdit) &&
@@ -89,7 +89,7 @@ public class ObservationModel : PageModel
 
             return RedirectToPage();
         }
-        if (!string.IsNullOrWhiteSpace(Message)) _observationService.StoreProposal(id, Message);
+        if (!string.IsNullOrWhiteSpace(Taxon)) _observationService.StoreProposal(id, Taxon);
 
         if (!string.IsNullOrWhiteSpace(Comment)) _observationService.StoreComment(User.Identity.Name!, Comment, id);
 

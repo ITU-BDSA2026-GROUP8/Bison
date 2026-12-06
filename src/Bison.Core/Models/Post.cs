@@ -11,4 +11,5 @@ public abstract class Post
     public string? ImageUrl {get; set; }
 
     public string? ImageLicense { get; set; }
+    public bool Edited {get;set;} = false;
 }

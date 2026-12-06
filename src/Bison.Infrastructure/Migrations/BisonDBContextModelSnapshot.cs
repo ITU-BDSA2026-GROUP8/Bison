@@ -30,6 +30,9 @@ namespace Bison.Infrastructure.Migrations
                         .HasMaxLength(13)
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("Edited")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("ImageLicense")
                         .HasColumnType("TEXT");
 
