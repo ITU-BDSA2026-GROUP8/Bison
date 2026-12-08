@@ -270,6 +270,112 @@ public class Playwright : PageTest
         await Expect(deletedUser).ToHaveTextAsync("Only authenticated users can se this page");
     }
 
+    [Test]
+    public async Task UserCanEditTheirOwnTaxons()
+    {
+                
+        await Page.GotoAsync("http://localhost:5273");
+        var registerLocator = Page.GetByText("Register", new () {Exact = true});
+        await Expect(registerLocator).ToHaveAttributeAsync("href", "/Identity/Account/Register");
+        await registerLocator.ClickAsync();
+        // Register
+        await Expect(Page).ToHaveURLAsync("http://localhost:5273/Identity/Account/Register");
+        
+        var LoginLocator = Page.GetByRole(AriaRole.Textbox , new () { Name = "Email" });
+        await LoginLocator.FillAsync("test@test.com");
+
+        LoginLocator = Page.GetByRole(AriaRole.Textbox , new () { Name = "Password", Exact = true });
+        await LoginLocator.FillAsync("john12");
+
+        LoginLocator = Page.GetByRole(AriaRole.Textbox , new () { Name = "Confirm Password"});
+        await LoginLocator.FillAsync("john12");
+
+        var buttonLocator = Page.GetByRole(AriaRole.Button, new () { Name = "Register" });
+        await buttonLocator.ClickAsync();
+
+        //Confirm account
+
+        var ConfirmLink = Page.GetByText("Click here to confirm your account");
+        await ConfirmLink.ClickAsync();
+
+        var Loginlink = Page.GetByText("Login");
+        await Loginlink.ClickAsync();
+        
+        
+        //Login 
+        await Expect(Page).ToHaveURLAsync("http://localhost:5273/Identity/Account/Login");
+
+        var LoginLink = Page.GetByRole(AriaRole.Link, new () { Name = "Login" });
+        await LoginLink.ClickAsync();
+
+        var LoginBox = Page.GetByRole(AriaRole.Textbox, new () { Name = "Email" });
+        await LoginBox.FillAsync("test@test.com");
+
+        LoginBox = Page.GetByRole(AriaRole.Textbox, new () { Name = "Password" });
+        await LoginBox.FillAsync("john12");
+
+        LoginLink = Page.GetByRole(AriaRole.Button, new () { Name = "Log in "});
+        await LoginLink.ClickAsync();
+
+        //Create post to put taxon on
+        
+        await Expect(Page).ToHaveURLAsync("http://localhost:5273");
+
+        var PostBox = Page.GetByRole(AriaRole.Textbox, new () { Name = "Message" });
+        await PostBox.FillAsync("I saw a Test!");
+
+        PostBox = Page.GetByRole(AriaRole.Textbox, new () { Name = "Location" });
+        await PostBox.FillAsync("ITU");
+
+        var PostButton = Page.GetByRole(AriaRole.Button, new () { Name = "Post Observation" });
+        await PostButton.ClickAsync();
+
+        // Go to User profile and test post
+        var UserLink = Page.GetByRole(AriaRole.Link, new () { Name = "My Observations" });
+        await UserLink.ClickAsync();
+
+        await Expect(Page).ToHaveURLAsync("http://localhost:5273/test@test.com");
+
+        //Got to post add taxon and edit it
+        var PostLink = Page.GetByRole(AriaRole.Link, new () { Name = "View observation details" });
+        await PostLink.ClickAsync();
+
+        var TaxonForm = Page.GetByRole(AriaRole.Textbox, new () { Name = "Taxon" });
+        await TaxonForm.FillAsync("Brun sule");
+
+        var TaxonButton = Page.GetByRole(AriaRole.Button, new () { Name = "Post proposal" });
+        await TaxonButton.ClickAsync();
+
+        var Taxontext = Page.GetByText(new Regex("Brun sule"));
+        await Expect(Taxontext).ToHaveTextAsync(new Regex("Brun sule"));
+
+        var editForm = Page.Locator("#TaxonEdit"); 
+        await editForm.ClickAsync();
+        await editForm.FillAsync("FiskeHejre");
+
+        var editButton = Page.GetByRole(AriaRole.Button, new () { Name = "Edit Taxon" }); 
+        Page.Dialog += async (_, dialog) => {
+            await dialog.AcceptAsync();
+        };
+        await editButton.ClickAsync();
+        Taxontext = Page.GetByText("Fiskehejre");
+        await Expect(Taxontext).ToHaveTextAsync(new Regex("Fiskehejre"));
+
+        // Delete the user so the test passes on repeat
+        var aboutmeLink = Page.GetByText("About Me"); 
+        await Expect(aboutmeLink).ToHaveAttributeAsync("href","/About_Me/test@test.com"); 
+        await aboutmeLink.ClickAsync();
+
+        var deleteUser = Page.GetByText("Delete User");
+        await deleteUser.ClickAsync();
+
+        //Expect that the user is deleted
+
+        var deletedUser = Page.GetByText("Only authenticated users can se this page");
+        await Expect(deletedUser).ToHaveTextAsync("Only authenticated users can se this page");
+
+    }
+
 
     [TearDown]
     public async Task CleanUp()
