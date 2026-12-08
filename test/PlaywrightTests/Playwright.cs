@@ -376,6 +376,25 @@ public class Playwright : PageTest
 
     }
 
+    [Test]
+    public async Task YouCanFilterByTaxon()
+    {
+        await Page.GotoAsync("http://localhost:5273");
+
+        var TaxonFilter = Page.GetByRole(AriaRole.Combobox);
+
+        await TaxonFilter.SelectOptionAsync("Brun sule");
+
+        await Expect(Page).ToHaveURLAsync("http://localhost:5273/?taxon=Brun+sule");
+
+        var PostLink = Page.GetByRole(AriaRole.Link, new () { Name = "View observation details" }).Nth(0);
+
+        await PostLink.ClickAsync();
+
+        var Taxontext = Page.GetByText(new Regex("Brun sule"));
+        await Expect(Taxontext).ToHaveTextAsync(new Regex("Brun sule"));
+    }
+
 
     [TearDown]
     public async Task CleanUp()
