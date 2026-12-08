@@ -56,15 +56,13 @@ public class ObservationService : IObservationService
     {
         _repo.DeleteAuthor(author);
     }
-
-
-    public TaxonDTO? GetTaxonForObservation(int Id)
+    public List<ProposalDTO> GetProposalsForObservation(int id)
     {
-        return _repo.GetTaxonForObservation(Id);
+        return _repo.GetProposalsForObservation(id);
     }
-    public void StoreProposal(int id, string name)
+    public void StoreProposal(string author, int id, string DanishVernacularName)
     {
-        _repo.StoreProposal(id, name);
+        _repo.StoreProposal(author, id, DanishVernacularName);
     }
     public void StoreComment(string author, string message, int Oid)
     {

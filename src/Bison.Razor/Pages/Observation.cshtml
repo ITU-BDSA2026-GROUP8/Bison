@@ -58,29 +58,28 @@
         <p>Image License: @Model.Observation.ImageLicense : @Model.Observation.Author</p>
     }
 
-    @if (Model._Taxon == null)
+    <h4>Taxonomies</h4>
+    @if (User.Identity.IsAuthenticated)
     {
-        <h4>Taxonomies</h4>
-        @if (User.Identity.IsAuthenticated)
-        {
-            <form method="post">
-                <div class="observationbox">
-                    <h3>What did you see, @(User.Identity.Name)?</h3>
-                    <div asp-validation-summary="All"></div>
-                    <label asp-for="Taxon"></label>
-                    <input asp-for="Taxon" required />
-                    <button type="submit">Post proposal</button>
-                </div>
-            </form>
-        }
-
+        <form method="post">
+            <div class="observationbox">
+                <h3>What did you see, @(User.Identity.Name)?</h3>
+                <div asp-validation-summary="All"></div>
+                <label asp-for="Taxon"></label>
+                <input asp-for="Taxon" required />
+                <button type="submit">Post proposal</button>
+            </div>
+        </form>
     }
-    @if (Model._Taxon != null)
+    @if (Model.Proposals.Count > 0)
     {
+        <h4>Taxon proposals</h4>
         <ul>
-            <li>
-                @Model._Taxon.DanishVernacularName
-                @if (User.Identity?.IsAuthenticated == true && Model.Observation.Author?.UserName == User.Identity.Name)
+            @foreach (var proposal in Model.Proposals)
+            {
+                @proposal.DanishVernacularName
+                <small>&mdash; proposed by @proposal.Author at @proposal.TimeStamp</small>
+                @if (User.Identity?.IsAuthenticated == true && proposal.Author == User.Identity.Name)
                 {
                     <form method="post">
                         <div class="taxonEdit">
@@ -90,12 +89,12 @@
                         </div>
                     </form>
                 }
-            </li>
+            }
         </ul>
     }
     else
     {
-        <em>There are no Taxon for this observation yet.</em>
+        <em>There are no Proposals for this observation yet.</em>
     }
     
     <h3>Comments</h3>

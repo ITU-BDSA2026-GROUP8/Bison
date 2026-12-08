@@ -42,7 +42,7 @@ public class ObservationModel : PageModel
 
     public PostDTO Observation { get; private set; } = null!;
     public List<CommentDTO> Comments { get; private set; } = [];
-    public TaxonDTO? _Taxon;
+    public List<ProposalDTO> Proposals { get; private set; } = [];
 
     public ObservationModel(IObservationService observationService)
     {
@@ -57,7 +57,7 @@ public class ObservationModel : PageModel
         }
         Observation = observation;
         Comments = _observationService.GetCommentsForObservation(id);
-        _Taxon = _observationService.GetTaxonForObservation(id);
+        Proposals = _observationService.GetProposalsForObservation(id);
         return Page();
     }
     public IActionResult OnPost(int id)
@@ -89,7 +89,7 @@ public class ObservationModel : PageModel
 
             return RedirectToPage();
         }
-        if (!string.IsNullOrWhiteSpace(Taxon)) _observationService.StoreProposal(id, Taxon);
+        if (!string.IsNullOrWhiteSpace(Taxon)) _observationService.StoreProposal(User.Identity.Name!, id, Taxon);
 
         if (!string.IsNullOrWhiteSpace(Comment)) _observationService.StoreComment(User.Identity.Name!, Comment, id);
 

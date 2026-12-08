@@ -183,19 +183,22 @@ public class PostRepository : IPostRepository
         }
         _context.SaveChanges();
     }
-    public void StoreProposal(int id, string danishVernacularName)
+    public void StoreProposal(string author, int id, string danishVernacularName)
     {
-        var taxons = _context.taxons;
         Observation? observation = _context.Observations.FirstOrDefault(candidate => candidate.Id == id);
-        foreach (Taxon tx in taxons)
-        {
-            if (tx.DanishVernacularName.ToLower() == danishVernacularName.ToLower())
-            {
-                observation.Taxon = tx;
-                break;
-            }
+        Taxon? taxon = _context.taxons
+            .FirstOrDefault(candidate => candidate.DanishVernacularName.ToLower() == danishVernacularName.ToLower());
+        if (observation is null || taxon is null) return;
+        Author proposalAuthor = _context.Authors.FirstOrDefault(candidate => candidate.UserName == author);
 
-        }
+        _context.Proposals.Add(new Proposal
+        {
+            Observation = observation,
+            Author = proposalAuthor,
+            taxon = taxon,
+            Text = taxon.DanishVernacularName,
+            Timestamp = DateTime.UtcNow
+        });
         _context.SaveChanges();
     }
     public List<CommentDTO> GetCommentsForObservation(int Id)
@@ -220,18 +223,14 @@ public class PostRepository : IPostRepository
         }
         return DTOList;
     }
-
-    public TaxonDTO? GetTaxonForObservation(int Id)
+    public List<ProposalDTO> GetProposalsForObservation(int id)
     {
-        var obs = _context.Observations
-           .Include(observation => observation.Author)
-           .Include(observation => observation.Taxon)
-           .FirstOrDefault(observation => observation.Id == Id);
-
-        if (obs == null || obs.Taxon == null) return null;
-        var temp = helper.createTaxonDTO(obs.Taxon.TaxonId,
-        obs.Taxon.DanishVernacularName);
-        return temp;
+        return _context.Proposals
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.taxon)
+            .Where(proposal => proposal.Observation.Id == id)
+            .OrderBy(proposal => proposal.Timestamp)
+            .Select(proposal => helper.createProposalDTO(proposal.Author.UserName, proposal.Id, proposal.taxon.DanishVernacularName, proposal.Timestamp.ToString())).ToList();
     }
     public void EditComment(string author, string message, int commentId)
     {

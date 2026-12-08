@@ -29,13 +29,14 @@ public class DTOHelper
         CDTO.Edited = Edited;
         return CDTO;
     }
-
-    public TaxonDTO createTaxonDTO(string TaxonId, string DanishVernacularName)
+    public ProposalDTO createProposalDTO(string author, int id, string danishVernacularName, string timeStamp)
     {
-        var TDTO = new TaxonDTO();
-        TDTO.TaxonId = TaxonId;
-        TDTO.DanishVernacularName = DanishVernacularName;
-        return TDTO;
+        var PDTO = new ProposalDTO();
+        PDTO.Id = id;
+        PDTO.DanishVernacularName = danishVernacularName;
+        PDTO.Author = author;
+        PDTO.TimeStamp = timeStamp;
+        return PDTO;
     }
 }
 

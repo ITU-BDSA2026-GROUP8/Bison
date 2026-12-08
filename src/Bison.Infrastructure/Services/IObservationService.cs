@@ -11,12 +11,12 @@ public interface IObservationService
     List<PostDTO> GetObservationsFromAuthor(string author, int page);
     void StoreObservation(string author, string message, string location, string? imageUrl, string? imageLicense);
     List<CommentDTO> GetCommentsForObservation(int id);
-    TaxonDTO? GetTaxonForObservation(int Id);
+    List<ProposalDTO> GetProposalsForObservation(int id);
     void StoreComment(string author, string message, int observationId);
     void EditComment(string author, string message, int commentId);
     public void DeleteComment(string User, bool DeleteComment, int CommentId);
     void EditTaxon(string author, string new_taxon, int observationId);
-    void StoreProposal(int id, string name);
+    void StoreProposal(string author, int id, string DanishVernacularName);
     public void DeleteObservationsFromAuthor(String Author);
     public void DeleteCommentsFromAuthor(string author);
     public void DeleteAuthor(string author);

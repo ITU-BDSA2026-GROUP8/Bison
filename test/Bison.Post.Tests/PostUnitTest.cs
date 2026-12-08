@@ -75,17 +75,20 @@ public class PostUnitTest
 
     }
     [Fact]
-    public async Task TaxonDTOGetMadeCorrectly()
+    public async Task ProposalDTOGetMadeCorrectly()
     {
         var DTOhelper = new DTOHelper();
-        var testDTO = new TaxonDTO();
-        testDTO.TaxonId = "This is a TaxonDTO test";
+        var testDTO = new ProposalDTO();
+        testDTO.Id = 12;
+        testDTO.TimeStamp = "06/07/2026";
+        testDTO.Author = "charles";
         testDTO.DanishVernacularName = "Det her er et dansk navn";
 
-        var DTOMadeWithMethod = DTOhelper.createTaxonDTO("This is a TaxonDTO test",
-        "Det her er et dansk navn");
+        var DTOMadeWithMethod = DTOhelper.createProposalDTO("charles", 12,"Det her er et dansk navn", "06/07/2026");
 
-        Assert.Equal(testDTO.TaxonId, DTOMadeWithMethod.TaxonId);
+        Assert.Equal(testDTO.Id, DTOMadeWithMethod.Id);
+        Assert.Equal(testDTO.TimeStamp, DTOMadeWithMethod.TimeStamp);
+        Assert.Equal(testDTO.Author, DTOMadeWithMethod.Author);
         Assert.Equal(testDTO.DanishVernacularName, DTOMadeWithMethod.DanishVernacularName);
     }
 }
