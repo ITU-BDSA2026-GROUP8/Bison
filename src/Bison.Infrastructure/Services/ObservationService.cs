@@ -62,9 +62,13 @@ public class ObservationService : IObservationService
     {
         return _repo.GetTaxonForObservation(Id);
     }
-    public void StoreProposal(int id, string name)
+    public List<ProposalDTO> GetProposalsForObservation(int id)
     {
-        _repo.StoreProposal(id, name);
+        return _repo.GetProposalsForObservation(id);
+    }
+    public void StoreProposal(string author, int id, string DanishVernacularName)
+    {
+        _repo.StoreProposal(author, id, DanishVernacularName);
     }
     public void StoreComment(string author, string message, int Oid)
     {
@@ -84,7 +88,10 @@ public class ObservationService : IObservationService
     {
         _repo.EditTaxon(author, new_taxon, observationId);
     }
-
+    public void EditProposal(string author, string new_taxon, int proposalId)
+    {
+        _repo.EditProposal(author, new_taxon, proposalId);
+    }
     public void EditPost(string User, string PostEdit, int PostId)
     {
         _repo.EditPost(User, PostEdit, PostId);

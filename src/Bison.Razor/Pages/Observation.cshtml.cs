@@ -26,10 +26,15 @@ public class ObservationModel : PageModel
 
     [BindProperty]
     public int CommentId { get; set; }
+    [BindProperty]
+    public int ProposalId { get; set; }
 
     [BindProperty]
     [StringLength(25)]
     public string? TaxonEdit { get; set; } = string.Empty;
+    [BindProperty]
+    [StringLength(25)]
+    public string? ProposalEdit { get; set; } = string.Empty;
     [BindProperty]
     [StringLength(150)]
     public string? EditPost { get; set; } = string.Empty;
@@ -43,6 +48,7 @@ public class ObservationModel : PageModel
     public PostDTO Observation { get; private set; } = null!;
     public List<CommentDTO> Comments { get; private set; } = [];
     public TaxonDTO? _Taxon;
+    public List<ProposalDTO> Proposals { get; private set; } = [];
 
     public ObservationModel(IObservationService observationService)
     {
@@ -58,6 +64,7 @@ public class ObservationModel : PageModel
         Observation = observation;
         Comments = _observationService.GetCommentsForObservation(id);
         _Taxon = _observationService.GetTaxonForObservation(id);
+        Proposals = _observationService.GetProposalsForObservation(id);
         return Page();
     }
     public IActionResult OnPost(int id)
@@ -83,13 +90,14 @@ public class ObservationModel : PageModel
             string.IsNullOrWhiteSpace(Comment) &&
             string.IsNullOrWhiteSpace(CommentEdit) &&
             string.IsNullOrWhiteSpace(TaxonEdit) &&
+            string.IsNullOrWhiteSpace(ProposalEdit) &&
             string.IsNullOrWhiteSpace(EditPost))
         {
             ModelState.AddModelError(string.Empty, "Enter a taxon or comment.");
 
             return RedirectToPage();
         }
-        if (!string.IsNullOrWhiteSpace(Taxon)) _observationService.StoreProposal(id, Taxon);
+        if (!string.IsNullOrWhiteSpace(Taxon)) _observationService.StoreProposal(User.Identity.Name!, id, Taxon);
 
         if (!string.IsNullOrWhiteSpace(Comment)) _observationService.StoreComment(User.Identity.Name!, Comment, id);
 
@@ -97,6 +105,9 @@ public class ObservationModel : PageModel
 
         if (!string.IsNullOrWhiteSpace(TaxonEdit))
             _observationService.EditTaxon(User.Identity.Name!, TaxonEdit, id);
+        
+        if (!string.IsNullOrWhiteSpace(ProposalEdit))
+            _observationService.EditProposal(User.Identity.Name!, ProposalEdit, ProposalId);
 
         if (!string.IsNullOrWhiteSpace(EditPost)) _observationService.EditPost(User.Identity.Name!, EditPost, ObservationId);
 

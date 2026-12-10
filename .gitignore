@@ -168,3 +168,5 @@ MigrationBackup/
 
 # other
 *.DS_Store
+Bison.db-shm
+Bison.db-wal

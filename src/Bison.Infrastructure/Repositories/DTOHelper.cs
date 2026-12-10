@@ -19,13 +19,13 @@ public class DTOHelper
         return DTO;
     }
 
-    public CommentDTO createCommentDTO(string text, int Id,string author,string timeStamp, bool Edited)
+    public CommentDTO createCommentDTO(string text, int Id, string author, string timeStamp, bool Edited)
     {
         var CDTO = new CommentDTO();
         CDTO.Text = text;
         CDTO.Id = Id;
-        CDTO.Author=author;
-        CDTO.TimeStamp=timeStamp;
+        CDTO.Author = author;
+        CDTO.TimeStamp = timeStamp;
         CDTO.Edited = Edited;
         return CDTO;
     }
@@ -36,6 +36,15 @@ public class DTOHelper
         TDTO.TaxonId = TaxonId;
         TDTO.DanishVernacularName = DanishVernacularName;
         return TDTO;
+    }
+    public ProposalDTO createProposalDTO(string author, int id, string danishVernacularName, string timeStamp)
+    {
+        var PDTO = new ProposalDTO();
+        PDTO.Id = id;
+        PDTO.DanishVernacularName = danishVernacularName;
+        PDTO.Author = author;
+        PDTO.TimeStamp = timeStamp;
+        return PDTO;
     }
 }
 
