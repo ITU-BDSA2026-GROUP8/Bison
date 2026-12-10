@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace ObservationServiceTest;
 
 
-public class ObservationFixture : IDisposable
+public class ObservationFixture
 {
     private ServiceProvider testapp;
     public ObservationFixture()
@@ -34,23 +34,24 @@ public class ObservationFixture : IDisposable
         //var dbcontext = scope.ServiceProvider.GetRequiredService<BisonDBContext>();
         return scope;   
     }
-    
-    public void Dispose()
-    {
-        
-    }
 }
-public class ObservationServiceIntegrationTest : IDisposable 
+public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture>, IDisposable 
 {
-    [Fact]
-    public void Test()
-    {
+    private IServiceScope testScope;
 
+    public ObservationServiceIntegrationTest(ObservationFixture fixture)
+    {
+        testScope = fixture.CreateScope();
+    }
+    [Fact]
+    public void GetObservationOnAnEmptyDataBaseReturnsAnEmptyList()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var Observations = observationService.GetObservations(1);
+        Assert.NotEmpty(Observations);
     }
 
     public void Dispose()
     {
-        
-        
     }
 }
