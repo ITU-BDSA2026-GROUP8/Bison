@@ -34,6 +34,19 @@ public class ObservationFixture
         //var dbcontext = scope.ServiceProvider.GetRequiredService<BisonDBContext>();
         return scope;   
     }
+
+    public void ResetDatabase()
+    {
+        using (var scope = testapp.CreateScope())
+        {
+            var dbcontext = scope.ServiceProvider.GetRequiredService<BisonDBContext>();
+            dbcontext.Observations.ExecuteDelete();
+            dbcontext.Authors.ExecuteDelete();
+            dbcontext.Proposals.ExecuteDelete();
+            dbcontext.taxons.ExecuteDelete();
+            dbcontext.Comments.ExecuteDelete();
+        }
+    }
 }
 public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture>, IDisposable 
 {
@@ -41,6 +54,7 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
 
     public ObservationServiceIntegrationTest(ObservationFixture fixture)
     {
+        fixture.ResetDatabase();
         testScope = fixture.CreateScope();
     }
     [Fact]
