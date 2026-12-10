@@ -183,18 +183,27 @@ public class PostRepository : IPostRepository
         }
         _context.SaveChanges();
     }
-    public void StoreProposal(int id, string danishVernacularName)
+    public void StoreProposal(string author, int id, string danishVernacularName)
     {
-        var taxons = _context.taxons;
         Observation? observation = _context.Observations.FirstOrDefault(candidate => candidate.Id == id);
-        foreach (Taxon tx in taxons)
+        Taxon? taxon = _context.taxons
+            .FirstOrDefault(candidate => candidate.DanishVernacularName.ToLower() == danishVernacularName.ToLower());
+        if (observation is null || taxon is null) return;
+        Author proposalAuthor = _context.Authors.FirstOrDefault(candidate => candidate.UserName == author);
+        if (observation.Author == proposalAuthor)
         {
-            if (tx.DanishVernacularName.ToLower() == danishVernacularName.ToLower())
+            observation.Taxon = taxon;
+        }
+        else
+        {
+            _context.Proposals.Add(new Proposal
             {
-                observation.Taxon = tx;
-                break;
-            }
-
+                Observation = observation,
+                Author = proposalAuthor,
+                taxon = taxon,
+                Text = taxon.DanishVernacularName,
+                Timestamp = DateTime.UtcNow
+            });
         }
         _context.SaveChanges();
     }
@@ -233,6 +242,15 @@ public class PostRepository : IPostRepository
         obs.Taxon.DanishVernacularName);
         return temp;
     }
+    public List<ProposalDTO> GetProposalsForObservation(int id)
+    {
+        return _context.Proposals
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.taxon)
+            .Where(proposal => proposal.Observation.Id == id)
+            .OrderBy(proposal => proposal.Timestamp)
+            .Select(proposal => helper.createProposalDTO(proposal.Author.UserName, proposal.Id, proposal.taxon.DanishVernacularName, proposal.Timestamp.ToString())).ToList();
+    }
     public void EditComment(string author, string message, int commentId)
     {
         Comment? com = _context.Comments
@@ -265,6 +283,30 @@ public class PostRepository : IPostRepository
         if (observation is null || taxon is null) return;
 
         observation.Taxon = taxon;
+        _context.SaveChanges();
+    }
+
+    public void EditProposal(string author, string new_taxon, int proposalId)
+    {
+        if (string.IsNullOrWhiteSpace(new_taxon)) return;
+
+        Proposal? proposal = _context.Proposals
+            .Include(candidate => candidate.Author)
+            .Include(candidate => candidate.Observation)
+                .ThenInclude(observation => observation.Proposals)
+                    .ThenInclude(proposal => proposal.Author)
+            .FirstOrDefault(candidate => candidate.Id == proposalId && candidate.Author.UserName == author);
+        Taxon? taxon = _context.taxons
+            .FirstOrDefault(candidate => candidate.DanishVernacularName.ToLower() == new_taxon.Trim().ToLower());
+        if (proposal is null || taxon is null) return;
+        foreach (Proposal prop in proposal.Observation.Proposals)
+        {
+            if (prop == proposal) continue;
+            else if (prop.Author == proposal.Author && prop.taxon == taxon) return;
+        }
+
+        proposal.taxon = taxon;
+        proposal.Text = taxon.DanishVernacularName;
         _context.SaveChanges();
     }
 

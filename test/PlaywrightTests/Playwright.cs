@@ -11,9 +11,11 @@ using Microsoft.Playwright.NUnit;
 public class Playwright : PageTest
 {
     private Process _serverProcess;
+    private string _testEmail = string.Empty;
     [SetUp]
     public async Task Setup()
     {
+        _testEmail = $"test-{Guid.NewGuid():N}@example.com";
         var projectPath = Path.GetFullPath(Path.Combine
         (AppContext.BaseDirectory, "../../../../../src/Bison.Razor"));
         _serverProcess = Process.Start(new ProcessStartInfo
@@ -84,7 +86,7 @@ public class Playwright : PageTest
         await Expect(Page).ToHaveURLAsync("http://localhost:5273/Identity/Account/Register");
         
         var LoginLocator = Page.GetByRole(AriaRole.Textbox , new () { Name = "Email" });
-        await LoginLocator.FillAsync("test@test.com");
+        await LoginLocator.FillAsync(_testEmail);
 
         LoginLocator = Page.GetByRole(AriaRole.Textbox , new () { Name = "Password", Exact = true });
         await LoginLocator.FillAsync("john12");
@@ -111,7 +113,7 @@ public class Playwright : PageTest
         await LoginLink.ClickAsync();
 
         var LoginBox = Page.GetByRole(AriaRole.Textbox, new () { Name = "Email" });
-        await LoginBox.FillAsync("test@test.com");
+        await LoginBox.FillAsync(_testEmail);
 
         LoginBox = Page.GetByRole(AriaRole.Textbox, new () { Name = "Password" });
         await LoginBox.FillAsync("john12");
@@ -135,9 +137,9 @@ public class Playwright : PageTest
         var UserLink = Page.GetByRole(AriaRole.Link, new () { Name = "My Observations" });
         await UserLink.ClickAsync();
 
-        await Expect(Page).ToHaveURLAsync("http://localhost:5273/test@test.com");
+        await Expect(Page).ToHaveURLAsync($"http://localhost:5273/{_testEmail}");
         // Expect the post to exist
-        var postText = Page.GetByText("test@test.com I saw a Test!");
+        var postText = Page.GetByText($"{_testEmail} I saw a Test!");
         //await Expect(postText).ToHaveTextAsync("test@test.com I saw a Test!");
 
         var PostLink = Page.GetByRole(AriaRole.Link, new () { Name = "View observation details" });
@@ -167,7 +169,7 @@ public class Playwright : PageTest
 
         // Delete the user so the test passes on repeat
         var aboutmeLink = Page.GetByText("About Me"); 
-        await Expect(aboutmeLink).ToHaveAttributeAsync("href","/About_Me/test@test.com"); 
+        await Expect(aboutmeLink).ToHaveAttributeAsync("href",$"/About_Me/{_testEmail}"); 
         await aboutmeLink.ClickAsync();
 
         var deleteUser = Page.GetByText("Delete User");
@@ -191,7 +193,7 @@ public class Playwright : PageTest
         await Expect(Page).ToHaveURLAsync("http://localhost:5273/Identity/Account/Register");
         
         var LoginLocator = Page.GetByRole(AriaRole.Textbox , new () { Name = "Email" });
-        await LoginLocator.FillAsync("test@test.com");
+        await LoginLocator.FillAsync(_testEmail);
 
         LoginLocator = Page.GetByRole(AriaRole.Textbox , new () { Name = "Password", Exact = true });
         await LoginLocator.FillAsync("john12");
@@ -218,7 +220,7 @@ public class Playwright : PageTest
         await LoginLink.ClickAsync();
 
         var LoginBox = Page.GetByRole(AriaRole.Textbox, new () { Name = "Email" });
-        await LoginBox.FillAsync("test@test.com");
+        await LoginBox.FillAsync(_testEmail);
 
         LoginBox = Page.GetByRole(AriaRole.Textbox, new () { Name = "Password" });
         await LoginBox.FillAsync("john12");
@@ -258,7 +260,7 @@ public class Playwright : PageTest
 
         // Delete the user so the test passes on repeat
         var aboutmeLink = Page.GetByText("About Me"); 
-        await Expect(aboutmeLink).ToHaveAttributeAsync("href","/About_Me/test@test.com"); 
+        await Expect(aboutmeLink).ToHaveAttributeAsync("href",$"/About_Me/{_testEmail}"); 
         await aboutmeLink.ClickAsync();
 
         var deleteUser = Page.GetByText("Delete User");
@@ -282,7 +284,7 @@ public class Playwright : PageTest
         await Expect(Page).ToHaveURLAsync("http://localhost:5273/Identity/Account/Register");
         
         var LoginLocator = Page.GetByRole(AriaRole.Textbox , new () { Name = "Email" });
-        await LoginLocator.FillAsync("test@test.com");
+        await LoginLocator.FillAsync(_testEmail);
 
         LoginLocator = Page.GetByRole(AriaRole.Textbox , new () { Name = "Password", Exact = true });
         await LoginLocator.FillAsync("john12");
@@ -309,7 +311,7 @@ public class Playwright : PageTest
         await LoginLink.ClickAsync();
 
         var LoginBox = Page.GetByRole(AriaRole.Textbox, new () { Name = "Email" });
-        await LoginBox.FillAsync("test@test.com");
+        await LoginBox.FillAsync(_testEmail);
 
         LoginBox = Page.GetByRole(AriaRole.Textbox, new () { Name = "Password" });
         await LoginBox.FillAsync("john12");
@@ -334,7 +336,7 @@ public class Playwright : PageTest
         var UserLink = Page.GetByRole(AriaRole.Link, new () { Name = "My Observations" });
         await UserLink.ClickAsync();
 
-        await Expect(Page).ToHaveURLAsync("http://localhost:5273/test@test.com");
+        await Expect(Page).ToHaveURLAsync($"http://localhost:5273/{_testEmail}");
 
         //Got to post add taxon and edit it
         var PostLink = Page.GetByRole(AriaRole.Link, new () { Name = "View observation details" });
@@ -363,7 +365,7 @@ public class Playwright : PageTest
 
         // Delete the user so the test passes on repeat
         var aboutmeLink = Page.GetByText("About Me"); 
-        await Expect(aboutmeLink).ToHaveAttributeAsync("href","/About_Me/test@test.com"); 
+        await Expect(aboutmeLink).ToHaveAttributeAsync("href",$"/About_Me/{_testEmail}"); 
         await aboutmeLink.ClickAsync();
 
         var deleteUser = Page.GetByText("Delete User");
