@@ -59,6 +59,27 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         fixture.ResetDatabase();
         testScope = fixture.CreateScope();
     }
+
+
+
+    [Fact]
+    public void PostHasId1IfItisTheFirstPoststored()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var testId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license);
+
+        var Observations = observationService.GetObservations(1);
+        var observation = Observations.First();
+
+        Assert.Equal(testId,observation.Id);
+    }
+
     [Fact]
     public void GetObservationOnAnEmptyDataBaseReturnsAnEmptyList()
     {
