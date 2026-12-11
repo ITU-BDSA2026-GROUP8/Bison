@@ -17,7 +17,9 @@ private readonly IObservationService _service;
      private readonly SignInManager<IdentityUser> signInManager;
     [BindProperty]
     public bool Anonymisize { get; set; }
- 
+    
+    [BindProperty]
+    public string NewUsername{get; set; }=string.Empty;
    
      public int CurrentPage { get; private set; } = 1;
     public List<PostDTO> Observations { get; set; }
@@ -38,12 +40,11 @@ private readonly IObservationService _service;
         Comments =_service.GetCommentsFromAuthor(author);
         return Page();
     } 
-            [HttpPost]
-            public async Task<IActionResult> OnPost(string Id, string author){
-            Console.WriteLine(userManager.ToString());
-            var user = await userManager.FindByNameAsync(author);
+        [HttpPost]
+        public async Task<IActionResult> OnPost(string Id, string author,string NewUsername){
+        var user = await userManager.FindByNameAsync(author);
     
-        if(user!=null)
+        if(user!=null && NewUsername==string.Empty)
         {
             Console.WriteLine(Anonymisize);
             if(!Anonymisize){
@@ -70,8 +71,10 @@ private readonly IObservationService _service;
             }
 
             }
-        else
+        if(NewUsername!=string.Empty&&user!=null)
         {
+            _service.ChangeAuthorName(author,NewUsername,user);
+            userManager.SetUserNameAsync(user,NewUsername);
         }
 
         
