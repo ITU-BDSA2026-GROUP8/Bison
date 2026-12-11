@@ -130,6 +130,30 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         Assert.Empty(Observations);
     }
 
+    [Fact]
+    public void EditPostChangesTheTextOfThePost()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var editMessage = "This is an edited message";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license);
+
+        var observation = observationService.GetObservation(observationId);
+
+        Assert.NotEqual(editMessage, observation.Text);
+
+        observationService.EditPost(author, editMessage, observationId);
+
+        observation = observationService.GetObservation(observationId);
+
+        Assert.Equal(editMessage, observation.Text);
+    }
+
     public void Dispose()
     {
     }
