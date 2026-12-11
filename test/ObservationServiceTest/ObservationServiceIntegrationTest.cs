@@ -62,7 +62,27 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
     {
         var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
         var Observations = observationService.GetObservations(1);
+        Assert.Empty(Observations);
+    }
+
+    [Fact]
+    public void PutObservationIntoDatabaseWorks()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var Observations = observationService.GetObservations(1);
+        Assert.Empty(Observations);
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        observationService.StoreObservation(author,message,location, ImageUrl, license);
+
+        Observations = observationService.GetObservations(1);
         Assert.NotEmpty(Observations);
+        var observation = Observations.First();
+        Assert.Equal(author, observation.Author.ToString());
+        Assert.Equal(message, observation.Text.ToString());
     }
 
     public void Dispose()
