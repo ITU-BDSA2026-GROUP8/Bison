@@ -46,6 +46,7 @@ public class ObservationFixture
             dbcontext.Proposals.ExecuteDelete();
             dbcontext.taxons.ExecuteDelete();
             dbcontext.Comments.ExecuteDelete();
+            dbcontext.Database.ExecuteSqlRaw("DELETE FROM sqlite_sequence;");
         }
     }
 }
