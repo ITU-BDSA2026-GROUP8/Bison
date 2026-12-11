@@ -3,6 +3,7 @@ using Bison.Infrastructure.Repositories;
 using Xunit.Sdk;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
+using Bison.Core.Models;
 
 namespace ObservationServiceTest;
 
@@ -83,6 +84,28 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         var observation = Observations.First();
         Assert.Equal(author, observation.Author.ToString());
         Assert.Equal(message, observation.Text.ToString());
+    }
+
+    [Fact]
+    public void RunnningPostDeleteOnAListWithOnePostResultsInAnEmptyList()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var Observations = observationService.GetObservations(1);
+        Assert.Empty(Observations);
+        
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        observationService.StoreObservation(author,message,location, ImageUrl, license);
+        Observations = observationService.GetObservations(1);
+        var observation = Observations.First(); 
+        Assert.NotEmpty(Observations);
+
+        observationService.PostDelete(author,true,observation.Id);
+        Observations = observationService.GetObservations(1);
+        Assert.Empty(Observations);
     }
 
     public void Dispose()
