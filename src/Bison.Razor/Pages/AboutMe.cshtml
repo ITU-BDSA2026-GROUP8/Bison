@@ -26,10 +26,8 @@
                         {
                             <h3>Phone Number: @Model.Observations.First().Author.PhoneNumber</h3>
                         }
-                        @if (Model.Observations.First().Author.Id != null && Model.CurrentPage < 2)
-                        {
-                            <h3>User ID: @Model.Observations.First().Author.Id</h3>
-                        }
+                        
+
                         <h3>Observations</h3>
                         <ul id="messagelist" class="observations">
                             @foreach (var obs in Model.Observations)
