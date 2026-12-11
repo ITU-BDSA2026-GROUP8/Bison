@@ -1,0 +1,183 @@
+﻿using Bison.Infrastructure.Services;
+using Bison.Infrastructure.Repositories;
+using Xunit.Sdk;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
+using Bison.Core.Models;
+
+namespace ObservationServiceTest;
+
+
+public class ObservationFixture
+{
+    private ServiceProvider testapp;
+    public ObservationFixture()
+    {
+        var builder = new ServiceCollection();
+        builder.AddScoped<IObservationService, ObservationService>();
+        builder.AddScoped<IPostRepository, PostRepository>();
+        var sqliteDbPath = Path.Combine(AppContext.BaseDirectory, "ObsServiceTest.db");
+        var connectionString = $"Data Source={sqliteDbPath}";   
+        builder.AddDbContext<BisonDBContext>(options => options.UseSqlite(connectionString));
+
+        testapp = builder.BuildServiceProvider();
+
+        using (var scope = testapp.CreateScope())
+        {
+            var dbcontext = scope.ServiceProvider.GetRequiredService<BisonDBContext>();
+            dbcontext.Database.Migrate();
+        }
+    }
+
+    public IServiceScope CreateScope()
+    {
+        var scope = testapp.CreateScope();
+        return scope;   
+    }
+
+    public void ResetDatabase()
+    {
+        using (var scope = testapp.CreateScope())
+        {
+            var dbcontext = scope.ServiceProvider.GetRequiredService<BisonDBContext>();
+            dbcontext.Observations.ExecuteDelete();
+            dbcontext.Authors.ExecuteDelete();
+            dbcontext.Proposals.ExecuteDelete();
+            dbcontext.taxons.ExecuteDelete();
+            dbcontext.Comments.ExecuteDelete();
+            dbcontext.Database.ExecuteSqlRaw("DELETE FROM sqlite_sequence;");
+        }
+    }
+}
+public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture>, IDisposable 
+{
+    private IServiceScope testScope;
+
+    public ObservationServiceIntegrationTest(ObservationFixture fixture)
+    {
+        fixture.ResetDatabase();
+        testScope = fixture.CreateScope();
+    }
+
+
+
+    [Fact]
+    public void PostHasId1IfItisTheFirstPoststored()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var testId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license);
+
+        var Observations = observationService.GetObservations(1);
+        var observation = Observations.First();
+
+        Assert.Equal(testId,observation.Id);
+    }
+
+    [Fact]
+    public void GetObservationOnAnEmptyDataBaseReturnsAnEmptyList()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var Observations = observationService.GetObservations(1);
+        Assert.Empty(Observations);
+    }
+
+    [Fact]
+    public void PutObservationIntoDatabaseWorks()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var Observations = observationService.GetObservations(1);
+        Assert.Empty(Observations);
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        observationService.StoreObservation(author,message,location, ImageUrl, license);
+
+        Observations = observationService.GetObservations(1);
+        Assert.NotEmpty(Observations);
+        var observation = Observations.First();
+        Assert.Equal(author, observation.Author.ToString());
+        Assert.Equal(message, observation.Text.ToString());
+    }
+
+    [Fact]
+    public void RunnningPostDeleteOnAListWithOnePostResultsInAnEmptyList()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var Observations = observationService.GetObservations(1);
+        Assert.Empty(Observations);
+        
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        observationService.StoreObservation(author,message,location, ImageUrl, license);
+        Observations = observationService.GetObservations(1);
+        var observation = Observations.First(); 
+        Assert.NotEmpty(Observations);
+
+        observationService.PostDelete(author,true,observation.Id);
+        Observations = observationService.GetObservations(1);
+        Assert.Empty(Observations);
+    }
+
+    [Fact]
+    public void EditPostChangesTheTextOfThePost()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var editMessage = "This is an edited message";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license);
+
+        var observation = observationService.GetObservation(observationId);
+
+        Assert.NotEqual(editMessage, observation.Text);
+
+        observationService.EditPost(author, editMessage, observationId);
+
+        observation = observationService.GetObservation(observationId);
+
+        Assert.Equal(editMessage, observation.Text);
+    }
+    
+    [Fact]
+    public void StoringACommentUnderAPostResultsInItBeingLinkedToTheObservation()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license);   
+
+        var commentAuthor = "Johan";
+        var commentMessage = "This is a site for birds";
+        observationService.StoreComment(commentAuthor,commentMessage,observationId);
+
+        var commentList = observationService.GetCommentsForObservation(observationId);
+        var comment = commentList.First();
+
+        Assert.NotEmpty(commentList);
+        Assert.Equal(commentAuthor, comment.Author);
+        Assert.Equal(commentMessage,comment.Text);
+    }
+
+    public void Dispose()
+    {
+    }
+}
