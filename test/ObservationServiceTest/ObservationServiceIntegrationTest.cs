@@ -32,7 +32,6 @@ public class ObservationFixture
     public IServiceScope CreateScope()
     {
         var scope = testapp.CreateScope();
-        //var dbcontext = scope.ServiceProvider.GetRequiredService<BisonDBContext>();
         return scope;   
     }
 
@@ -152,6 +151,30 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         observation = observationService.GetObservation(observationId);
 
         Assert.Equal(editMessage, observation.Text);
+    }
+    
+    [Fact]
+    public void StoringACommentUnderAPostResultsInItBeingLinkedToTheObservation()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license);   
+
+        var commentAuthor = "Johan";
+        var commentMessage = "This is a site for birds";
+        observationService.StoreComment(commentAuthor,commentMessage,observationId);
+
+        var commentList = observationService.GetCommentsForObservation(observationId);
+        var comment = commentList.First();
+
+        Assert.NotEmpty(commentList);
+        Assert.Equal(commentAuthor, comment.Author);
+        Assert.Equal(commentMessage,comment.Text);
     }
 
     public void Dispose()
