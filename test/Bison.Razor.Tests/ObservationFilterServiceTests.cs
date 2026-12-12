@@ -3,6 +3,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Bison.Core.DTOs;
 using Bison.Infrastructure.Services;
+using Bison.Infrastructure.Repositories;
 
 namespace Bison.Razor.Tests;
 
@@ -42,9 +43,8 @@ public class ObservationFilterServiceTests
             Obs(author, "no taxon", null));
         context.SaveChanges();
 
-        // Create the service with the in-memory context
-        return new ObservationFilterService(context);
-    }
+    // Create the service with the in-memory context
+    return new ObservationFilterService(new FilterRepository(context));    }
 
     // Helper: creates an observation
     private static Observation Obs(Author a, string text, Taxon? t) =>
