@@ -177,6 +177,39 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         Assert.Equal(commentMessage,comment.Text);
     }
 
+    [Fact]
+    public void EditingACommentReturnsADifferentMessage()
+    {
+        
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license);   
+
+        var commentAuthor = "Johan";
+        var commentMessage = "This is a site for birds";
+        var editMessage = "Sorry that was rude";
+        observationService.StoreComment(commentAuthor,commentMessage,observationId);
+
+        var commentList = observationService.GetCommentsForObservation(observationId);
+        var comment = commentList.First();
+        var commentId = comment.Id;
+
+        Assert.False(comment.Edited);
+        observationService.EditComment(commentAuthor, editMessage, commentId);
+
+        commentList = observationService.GetCommentsForObservation(observationId);
+        comment = commentList.First();
+
+        Assert.True(comment.Edited);
+        Assert.NotEqual(comment.Text, commentMessage);
+        Assert.Equal(comment.Text, editMessage);
+    }
+
     public void Dispose()
     {
     }
