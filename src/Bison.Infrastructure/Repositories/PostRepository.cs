@@ -190,6 +190,11 @@ public class PostRepository : IPostRepository
             .FirstOrDefault(candidate => candidate.DanishVernacularName.ToLower() == danishVernacularName.ToLower());
         if (observation is null || taxon is null) return;
         Author proposalAuthor = _context.Authors.FirstOrDefault(candidate => candidate.UserName == author);
+        if (proposalAuthor is null)
+        {
+            proposalAuthor = new Author { UserName = author, Email = string.Empty };
+            _context.Authors.Add(proposalAuthor);
+        }
         if (observation.Author == proposalAuthor)
         {
             observation.Taxon = taxon;
