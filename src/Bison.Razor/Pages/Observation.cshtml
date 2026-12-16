@@ -20,6 +20,7 @@
             }
         </strong>
         @Model.Observation.Text
+        <small>&mdash; @Model.Observation.Location</small>
         <small>&mdash; @Model.Observation.Timestamp</small>
         @if (Model.Observation.Edited)
         {
