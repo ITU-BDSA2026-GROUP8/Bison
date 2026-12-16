@@ -238,6 +238,29 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         Assert.Empty(commentList);
     }
 
+    [Fact]
+    public void AddingAProposalToAPostReturnsANonEmptyProposalList()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license);  
+
+        var proposalAuthor = "Johannes";
+        var danishName = "Fiskehejre";
+        observationService.StoreProposal(proposalAuthor,observationId,danishName);
+
+        var proposalList = observationService.GetProposalsForObservation(observationId);
+        Assert.NotEmpty(proposalList);
+
+        var proposal = proposalList.First();
+        Assert.Equal(danishName, proposal.DanishVernacularName);
+    }
+
     public void Dispose()
     {
     }
