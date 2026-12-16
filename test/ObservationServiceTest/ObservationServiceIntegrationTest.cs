@@ -26,6 +26,7 @@ public class ObservationFixture
         {
             var dbcontext = scope.ServiceProvider.GetRequiredService<BisonDBContext>();
             dbcontext.Database.Migrate();
+            TaxonInitializer.SeedTaxons(dbcontext);
         }
     }
 
@@ -43,7 +44,6 @@ public class ObservationFixture
             dbcontext.Observations.ExecuteDelete();
             dbcontext.Authors.ExecuteDelete();
             dbcontext.Proposals.ExecuteDelete();
-            dbcontext.taxons.ExecuteDelete();
             dbcontext.Comments.ExecuteDelete();
             dbcontext.Database.ExecuteSqlRaw("DELETE FROM sqlite_sequence;");
         }
