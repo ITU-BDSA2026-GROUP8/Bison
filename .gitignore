@@ -170,3 +170,6 @@ MigrationBackup/
 *.DS_Store
 Bison.db-shm
 Bison.db-wal
+*.vpp.bak*
+*.vpp.lck
+.DS_Store
