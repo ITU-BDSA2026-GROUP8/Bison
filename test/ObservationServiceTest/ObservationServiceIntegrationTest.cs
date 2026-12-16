@@ -210,6 +210,34 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         Assert.Equal(comment.Text, editMessage);
     }
 
+    [Fact]
+    public void DeletingACommentFromAPostWith1CommentReturnsAnEmptyCommentList()
+    {   
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license);   
+
+        var commentAuthor = "Johan";
+        var commentMessage = "This is a site for birds";
+        observationService.StoreComment(commentAuthor,commentMessage,observationId);
+        var commentList = observationService.GetCommentsForObservation(observationId);
+        var comment = commentList.First();
+        var commentId = comment.Id;
+
+        Assert.NotEmpty(commentList);
+        
+        observationService.DeleteComment(commentAuthor, true, commentId);
+        
+        commentList = observationService.GetCommentsForObservation(observationId);
+
+        Assert.Empty(commentList);
+    }
+
     public void Dispose()
     {
     }
