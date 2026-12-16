@@ -261,6 +261,39 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         Assert.Equal(danishName, proposal.DanishVernacularName);
     }
 
+    [Fact]
+    public void editingAProposalReturnsADifferentVernacularName()
+    {
+        
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license);  
+
+        var proposalAuthor = "Johannes";
+        var danishName = "Fiskehejre";
+        var proposalEdit = "Suler";
+        observationService.StoreProposal(proposalAuthor,observationId,danishName);
+
+        var proposalList = observationService.GetProposalsForObservation(observationId);
+        var proposal = proposalList.First();
+
+        Assert.NotEqual(proposalEdit,proposal.DanishVernacularName);
+
+        observationService.EditProposal(proposalAuthor,proposalEdit,proposal.Id);
+
+        
+        proposalList = observationService.GetProposalsForObservation(observationId);
+        proposal = proposalList.First();
+
+        Assert.Equal(proposalEdit, proposal.DanishVernacularName);
+    }
+
+    
     public void Dispose()
     {
     }
