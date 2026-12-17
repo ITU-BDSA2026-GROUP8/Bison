@@ -41,18 +41,20 @@ public class PostUnitTest
         var testDTO = new PostDTO();
         testDTO.Id = 2;
         testDTO.Text = "This is a test";
+        testDTO.Location="locationtest";
         testDTO.Author = testAuthor;
         testDTO.Timestamp = testDate;
         testDTO.ImageUrl = null;
         testDTO.Edited = false;
 
-        var DTOMadeWithMethod = DTOhelper.createPostDTO("This is a test", testAuthor,new DateTime(2004,9,26),2,null,null, false);
+        var DTOMadeWithMethod = DTOhelper.createPostDTO("This is a test","locationtest", testAuthor,new DateTime(2004,9,26),2,null,null, false);
 
         Assert.Equal(testDTO.Id, DTOMadeWithMethod.Id);
         Assert.Equal(testDTO.Author,DTOMadeWithMethod.Author);    
         Assert.Equal(testDTO.Text,DTOMadeWithMethod.Text);
         Assert.Equal(testDTO.Timestamp,DTOMadeWithMethod.Timestamp);
         Assert.Equal(testDTO.Edited,DTOMadeWithMethod.Edited);
+        Assert.Equal(testDTO.Location,DTOMadeWithMethod.Location);
     }
     [Fact]
     public async Task CommentDTOGetsMadeCorrectly()

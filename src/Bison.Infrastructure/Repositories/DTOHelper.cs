@@ -6,9 +6,10 @@ namespace Bison.Infrastructure.Repositories;
 
 public class DTOHelper
 {
-    public PostDTO createPostDTO(string text, Author author, DateTime timeStamp, int id, string? imageUrl, string? imageLicense, bool Edited)
+    public PostDTO createPostDTO(string text,string location, Author author, DateTime timeStamp, int id, string? imageUrl, string? imageLicense, bool Edited)
     {
         var DTO = new PostDTO();
+        DTO.Location=location;
         DTO.Author = author;
         DTO.Text = text;
         DTO.Timestamp = timeStamp;

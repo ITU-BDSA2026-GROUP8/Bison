@@ -23,7 +23,7 @@ public class PostRepository : IPostRepository
 
         foreach (Observation observation in obs)
         {
-            var temp = helper.createPostDTO(observation.Text, observation.Author,
+            var temp = helper.createPostDTO(observation.Text,observation.Location, observation.Author,
             observation.Timestamp, observation.Id, observation.ImageUrl, observation.ImageLicense, observation.Edited);
             DTOList.Add(temp);
         }
@@ -97,7 +97,7 @@ public class PostRepository : IPostRepository
            .FirstOrDefault(observation => observation.Id == id);
 
         if (obs == null) return null;
-        var temp = helper.createPostDTO(obs.Text, obs.Author, obs.Timestamp, obs.Id, obs.ImageUrl, obs.ImageLicense, obs.Edited);
+        var temp = helper.createPostDTO(obs.Text,obs.Location, obs.Author, obs.Timestamp, obs.Id, obs.ImageUrl, obs.ImageLicense, obs.Edited);
         return temp;
     }
     public List<PostDTO> GetObservationsFromAuthor(string author, int page)
@@ -112,7 +112,7 @@ public class PostRepository : IPostRepository
             .ToList();
         foreach (Observation observation in obs)
         {
-            var temp = helper.createPostDTO(observation.Text, observation.Author,
+            var temp = helper.createPostDTO(observation.Text,observation.Location, observation.Author,
             observation.Timestamp, observation.Id, observation.ImageUrl, observation.ImageLicense, observation.Edited);
             DTOList.Add(temp);
         }
