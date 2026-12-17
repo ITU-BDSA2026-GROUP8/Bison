@@ -463,6 +463,40 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         Assert.Equal("anonymous", comment.Author);
     }
     
+    [Fact]
+    public void DeleteAuthorResultsInThatYouCantFindPostsOrCommentsMadeByThatAuthor()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license); 
+        
+        
+        var commentAuthor = "Jens";
+        var commentMessage = "This is a good post";
+        observationService.StoreComment(commentAuthor,commentMessage,observationId);
+
+        var observationList = observationService.GetCommentsFromAuthor(author);
+        var commentList = observationService.GetCommentsFromAuthor(author);
+
+        Assert.NotEmpty(observationList);
+        Assert.NotEmpty(commentList);
+
+        observationService.DeleteAuthor(author);
+
+        observationList = observationService.GetCommentsFromAuthor(author);
+        commentList = observationService.GetCommentsFromAuthor(author);
+
+        Assert.Empty(observationList);
+        Assert.Empty(commentList);
+    }
+    
+        
+    
     public void Dispose()
     {
     }
