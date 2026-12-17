@@ -365,7 +365,6 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
     [Fact]
     public void DeletingObservationFromAuthorDeletesAllObservationsTheyHaveMade()
     {
-        
         var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
         var author = "Jens";
         var message = "This is a test message";
@@ -389,9 +388,42 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
 
         Observations = observationService.GetObservationsFromAuthor(author,1);
         
-        Assert.True(2 > Observations.Count());
+        Assert.NotEqual(1 , Observations.Count());
         Assert.Empty(Observations);
     }
+
+    [Fact]
+    public void DeletingCommentsFromAnAuthorDeletesAllCommentsTheyHave()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license); 
+        
+        var commentAuthor = "Johan";
+        var commentMessage = "This is a site for birds";
+        observationService.StoreComment(commentAuthor,commentMessage,observationId);
+        
+        commentMessage = "Also you should add a picture";
+        observationService.StoreComment(commentAuthor,commentMessage,observationId);
+
+        var authorComments = observationService.GetCommentsFromAuthor(commentAuthor);
+
+        Assert.NotEmpty(authorComments);
+        Assert.True(1 < authorComments.Count());
+
+        observationService.DeleteCommentsFromAuthor(commentAuthor);
+
+        authorComments = observationService.GetCommentsFromAuthor(commentAuthor);
+
+        Assert.NotEqual(1,authorComments.Count());
+        Assert.Empty(authorComments);
+    }
+
     
     public void Dispose()
     {
