@@ -424,6 +424,44 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         Assert.Empty(authorComments);
     }
 
+    [Fact]
+    public void AnonimisizeAuthorResultInAuthorNameBeingChangedToAonymous()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license); 
+        
+        
+        var commentAuthor = "Jens";
+        var commentMessage = "This is a good post";
+        observationService.StoreComment(commentAuthor,commentMessage,observationId);
+
+        var observationList = observationService.GetObservationsFromAuthor(author,1);
+        var observation = observationList.First();
+
+        var commentList = observationService.GetCommentsForObservation(observationId);
+        var comment = commentList.First();
+
+        Assert.Equal(author, observation.Author.ToString());
+        Assert.Equal(commentAuthor, comment.Author);
+
+        observationService.AnonimisizeAuthor(author);
+
+        observation = observationService.GetObservation(observationId);
+        
+        commentList = observationService.GetCommentsForObservation(observationId);
+        comment = commentList.First();
+
+        Assert.NotEmpty(commentList);
+
+        Assert.Equal("anonymous", observation.Author.ToString());
+        Assert.Equal("anonymous", comment.Author);
+    }
     
     public void Dispose()
     {

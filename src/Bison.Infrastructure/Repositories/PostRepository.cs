@@ -68,7 +68,7 @@ public class PostRepository : IPostRepository
                 break;
             }
         }
-        if (AnonymousAuthor.UserName == "anonymous")
+        if (AnonymousAuthor.UserName == null)
         {
             AnonymousAuthor.UserName = "anonymous";
         }
