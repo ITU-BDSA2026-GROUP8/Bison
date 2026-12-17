@@ -264,7 +264,6 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
     [Fact]
     public void editingAProposalReturnsADifferentVernacularName()
     {
-        
         var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
         var author = "Jens";
         var message = "This is a test message";
@@ -293,7 +292,37 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         Assert.Equal(proposalEdit, proposal.DanishVernacularName);
     }
 
-    
+    [Fact]
+    public void GetObservationsFromAuthorOnlyReturnsObservationsTheyHaveMade()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        observationService.StoreObservation(author,message,location, ImageUrl, license);  
+
+        
+        var otherAuthor = "Jacob";
+        var otherMessage = "This is a another test message";
+        var otherLocation = "ITU";
+        var otherImageUrl = "";
+        var otherLicense = "";
+        observationService.StoreObservation(otherAuthor,otherMessage,otherLocation, otherImageUrl, otherLicense); 
+
+        var authorObservations = observationService.GetObservationsFromAuthor("Jens",1);
+
+        Assert.NotEmpty(authorObservations);
+
+        Assert.Single(authorObservations); 
+
+        var observation = authorObservations.First();
+
+        Assert.Equal(author, observation.Author.ToString());
+        Assert.Equal(message, observation.Text.ToString());
+        Assert.NotEqual(otherAuthor, observation.Author.ToString());
+    }
     public void Dispose()
     {
     }
