@@ -320,9 +320,45 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         var observation = authorObservations.First();
 
         Assert.Equal(author, observation.Author.ToString());
-        Assert.Equal(message, observation.Text.ToString());
+        Assert.Equal(message, observation.Text);
         Assert.NotEqual(otherAuthor, observation.Author.ToString());
     }
+
+    [Fact]
+    public void GetCommentsFromAuthorOnlyReturnsCommentsTheyHaveMade()
+    {
+        var observationService = testScope.ServiceProvider.GetRequiredService<IObservationService>();
+        var author = "Jens";
+        var message = "This is a test message";
+        var location = "ITU";
+        var ImageUrl = "";
+        var license = "";
+        var observationId = 1;
+        observationService.StoreObservation(author,message,location, ImageUrl, license); 
+
+        var commentAuthor = "Johan";
+        var commentMessage = "This is a site for birds";
+        observationService.StoreComment(commentAuthor,commentMessage,observationId);
+        var otherCommentAuthor = "Jacob";
+        var otherCommentMessage = "That was rude Joahn";
+        observationService.StoreComment(otherCommentAuthor,otherCommentMessage,observationId);
+
+        var authorComments = observationService.GetCommentsFromAuthor("Johan");
+        var commentList = observationService.GetCommentsForObservation(observationId);
+
+        Assert.NotEmpty(authorComments);
+        Assert.NotEqual(authorComments.Count(), commentList.Count());
+
+        var authorComment = authorComments.First();
+
+        Assert.Equal(commentAuthor, authorComment.Author);
+        Assert.Equal(commentMessage, authorComment.Text);
+
+        Assert.NotEqual(otherCommentAuthor, authorComment.Author);
+        Assert.NotEqual(otherCommentMessage, authorComment.Text);
+    }
+
+    
     public void Dispose()
     {
     }
