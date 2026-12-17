@@ -32,12 +32,9 @@ public class PostUnitTest
     public async Task PostDTOGetsMadeCorrectly()
     {
         var DTOhelper = new DTOHelper();
-        var testDate = new DateTime(2004,9,26);
-        var testAuthor = new Author();
-        testAuthor.Id = "1";
-        testAuthor.UserName = "Jens";
-        testAuthor.Email = "jmbe@itu.dk";
-        testAuthor.Posts = new List<Post>();
+        var testDate = new DateTime(2004,9,26).ToString();
+        var testAuthor = "Jens";
+        
         var testDTO = new PostDTO();
         testDTO.Id = 2;
         testDTO.Text = "This is a test";
@@ -47,7 +44,7 @@ public class PostUnitTest
         testDTO.ImageUrl = null;
         testDTO.Edited = false;
 
-        var DTOMadeWithMethod = DTOhelper.createPostDTO("This is a test","locationtest", testAuthor,new DateTime(2004,9,26),2,null,null, false);
+        var DTOMadeWithMethod = DTOhelper.createPostDTO("This is a test","locationtest", testAuthor,new DateTime(2004,9,26).ToString(),2,null,null, false);
 
         Assert.Equal(testDTO.Id, DTOMadeWithMethod.Id);
         Assert.Equal(testDTO.Author,DTOMadeWithMethod.Author);    

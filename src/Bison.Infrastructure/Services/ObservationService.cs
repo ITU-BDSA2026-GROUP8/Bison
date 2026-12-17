@@ -1,5 +1,6 @@
 
 using Bison.Core.DTOs;
+using Bison.Core.Models;
 using Bison.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore.Query;
 
@@ -45,6 +46,10 @@ public class ObservationService : IObservationService
     public void DeleteCommentsFromAuthor(string author)
     {
         _repo.DeleteCommentsFromAuthor(author);
+    }
+    public Author GetAuthor(string author)
+    {
+        return _repo.GetAuthor(author);
     }
 
 

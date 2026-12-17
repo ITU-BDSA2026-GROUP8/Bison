@@ -1,4 +1,5 @@
 using Bison.Core.DTOs;
+using Bison.Core.Models;
 
 namespace Bison.Infrastructure.Repositories;
 
@@ -9,6 +10,7 @@ public interface IPostRepository
     public PostDTO GetObservation(int id);
 
     public List<PostDTO> GetObservationsFromAuthor(string author, int page);
+     public Author GetAuthor(string author);
 
     public void StoreObservation(string author, string message, string location, string? imageUrl, string? imageLicense);
     public List<CommentDTO> GetCommentsForObservation(int Id);

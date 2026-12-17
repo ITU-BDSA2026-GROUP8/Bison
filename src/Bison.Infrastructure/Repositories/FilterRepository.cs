@@ -44,9 +44,9 @@ public class FilterRepository : IFilterRepository
         return ObservationFilter.Filter(root, all)
             .Select(o => new PostDTO
             {
-                Author = o.Author,
+                Author = o.Author.UserName.ToString(),
                 Text = o.Text,
-                Timestamp = o.Timestamp,
+                Timestamp = o.Timestamp.ToString(),
                 Id = o.Id,
                 ImageUrl = o.ImageUrl
             })
