@@ -312,10 +312,14 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         observationService.StoreObservation(otherAuthor,otherMessage,otherLocation, otherImageUrl, otherLicense); 
 
         var authorObservations = observationService.GetObservationsFromAuthor("Jens",1);
+        var Observations = observationService.GetObservations(1);
+
 
         Assert.NotEmpty(authorObservations);
 
         Assert.Single(authorObservations); 
+
+        Assert.True(Observations.Count() > authorObservations.Count());
 
         var observation = authorObservations.First();
 
@@ -347,7 +351,7 @@ public class ObservationServiceIntegrationTest :IClassFixture<ObservationFixture
         var commentList = observationService.GetCommentsForObservation(observationId);
 
         Assert.NotEmpty(authorComments);
-        Assert.NotEqual(authorComments.Count(), commentList.Count());
+        Assert.True(authorComments.Count() > commentList.Count());
 
         var authorComment = authorComments.First();
 
