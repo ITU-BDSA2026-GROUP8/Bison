@@ -25,4 +25,6 @@ public interface IObservationService
     public void EditPost(string user, string EditPost, int PostId);
     public void PostDelete(string author, bool DeletePost, int ObservationId);
     public void AnonimisizeAuthor(string author);
+    public List<ProposalDTO> GetProposalsFromAuthor(string Author);
+
 }

@@ -17,6 +17,7 @@ public interface IPostRepository
     public List<ProposalDTO> GetProposalsForObservation(int id);
     public void DeleteObservationsFromAuthor(string Author);
     public void StoreComment(string author, string message, int Oid);
+    public List<ProposalDTO> GetProposalsFromAuthor(string Author);
     public void EditComment(string author, string message, int commentId);
     public void DeleteComment(string User, bool DeleteComment, int CommentId);
     public void EditTaxon(string author, string new_taxon, int observationId);
