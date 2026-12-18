@@ -18,7 +18,7 @@ private readonly IObservationService _service;
     [BindProperty]
     public bool Anonymisize { get; set; }
  
-   
+   public Author Author {get;set;}
      public int CurrentPage { get; private set; } = 1;
     public List<PostDTO> Observations { get; set; }
     public List<CommentDTO> Comments{get;set;}
@@ -36,11 +36,11 @@ private readonly IObservationService _service;
         CurrentPage = Math.Max(1, page);
         Observations = _service.GetObservationsFromAuthor(author, CurrentPage);
         Comments =_service.GetCommentsFromAuthor(author);
+        Author = _service.GetAuthor(author);
         return Page();
     } 
             [HttpPost]
             public async Task<IActionResult> OnPost(string Id, string author){
-            Console.WriteLine(userManager.ToString());
             var user = await userManager.FindByNameAsync(author);
     
         if(user!=null)
