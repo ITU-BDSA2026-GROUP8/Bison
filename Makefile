@@ -1,3 +1,5 @@
+.PHONY: run build test curl listen listenall kill
+
 run:
 	dotnet run --project src/Bison.Razor/Bison.Razor.csproj
 
