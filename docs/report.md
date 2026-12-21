@@ -8,12 +8,13 @@ title: Bison report
 - Johannes Rolin Stenberg: rojs@itu.dk: github @johannesst04
 
 # Bison report
-
+https://github.com/ITU-BDSA2026-GROUP8/Bison/tree/master
 
 ## Table of content
 
-
---toc
+\newpage
+\tableofcontents
+\newpage
 
 
 ## Design and Architecture
