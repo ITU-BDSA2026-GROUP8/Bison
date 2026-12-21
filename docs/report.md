@@ -1,5 +1,8 @@
 ---
 title: Bison report
+header-includes: |
+  \usepackage{graphicx}
+  \setkeys{Gin}{width=\linewidth,height=0.8\textheight,keepaspectratio}
 ---
 - Jacob Mejdal Jensen: jmej@itu.dk: github: @jacobmejdal
 - Jens Martin Bennekou: jmbe@itu.dk: github @flopmann 
