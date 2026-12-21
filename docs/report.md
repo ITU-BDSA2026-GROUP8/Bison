@@ -13,7 +13,7 @@ title: Bison report
 ## Table of content
 
 
-[toc]
+--toc
 
 
 ## Design and Architecture
@@ -80,7 +80,8 @@ All Users start on the starting page `Public`, where the first 32 posts can be s
 - Press on a username or add the username to the url to go to the `User Timeline` page for the chosen user. 
 - Press the “see observation details”  button or add to the url `/ob/` with the post’s id to open the “observation” page for the chosen post.
 
-All options can be found in figure 4. ![alt text](images/non-authorized%20user.png)
+All options can be found in figure 4. 
+![alt text](images/non-authorized%20user.png)
 *Figure 4: Use case diagram of non authorized user.*
 
 
@@ -145,7 +146,9 @@ The realease for Bison works in much the same way as the deployment but instead,
 
 
 ### Team work
-![alt text](images/Project_board.png)
+![alt text] (images/Project_board.png)
+*Figure 10: The Project Board of our Bison project*
+
 There is some part of the code we wanted to improve. These parts are still up as issues and are the following,
 - A feature to change a user’s username 
 - Fixing the timestamp for proposals to not show nano seconds
@@ -156,13 +159,27 @@ In the beginning of each week a member of the group would read the description o
 
 
 ### How to make it work locally
-To clone our Bison github repository write in the terminal, ```git clone https://github.com/ITU-BDSA2026-GROUP8/Bison.git```, followed by ```cd Bison``` to enter the root folder.
-After you have cloned the repository you need to setup a OAuth app on github. To do this go to your profile, settings and then developer settings. In developer settings create an OAuth app, the homepage url should be ``` http://localhost:5273 ```. You then need to generate a clientId and Clientsecret. When you have done that copy the clientId and this command in the root of the project
-```dotnet user-secrets set "Authentication:GitHub:ClientId" "<your client id>" ```.
-Then with the the clientsecret run this command ```dotnet user-secrets set "Authentication:GitHub:ClientSecret" "<your client secret>"```.
-You can confirm that they were set with this command ```dotnet user-secrets list```.
+To run the program locally, you must follow these steps
+- Clone our Bison github repository, by writing in the terminal, ```git clone https://github.com/ITU-BDSA2026-GROUP8/Bison.git```, followed by ```cd Bison``` to enter the root folder.
 
-From there the program can be run in 2 ways, both require the terminal to have dotnet 8. The first way is if the terminal has ```Make``` installed, where to run the program locally we have created a Makefile, which can execute all commands from the root folder ```Bison```. To run the program on local hosting, use the command ```make run```, which executes ```dotnet run --project src/Bison.Razor/Bison.Razor.csproj```. When this is run the app run will on the port ```localhost:5273```. If Make is not installed, then the executed commands that the make commands run should be used instead. 
+
+After you have cloned the repository you need to setup a OAuth app on github. To do this 
+- go to your profile, settings and then developer settings. 
+- In developer settings create an OAuth app, the homepage url should be ``` http://localhost:5273 ```. 
+- Then generate a clientId and Clientsecret. 
+- Then copy the clientId and the following command in the root of the project
+```dotnet user-secrets set "Authentication:GitHub:ClientId" "<your client id>" ```.
+- Thereafter with the the clientsecret run this command 
+```dotnet user-secrets set "Authentication:GitHub:ClientSecret" "<your client secret>"```.
+- You can confirm that they were set with this command 
+```dotnet user-secrets list```
+
+From there the program can be run in 2 ways, both require the terminal to have dotnet 8. 
+The first way is if the terminal has ```Make``` installed, where to run the program locally we have created a Makefile, which can execute all commands from the root folder ```Bison```. 
+- To run the program on local hosting, use the command ```make run``` from the root folder `Bison`, which executes ```dotnet run --project src/Bison.Razor/Bison.Razor.csproj```. 
+
+When this is run the app run will on the port ```localhost:5273```. 
+- If Make is not installed, then ```dotnet run --project src/Bison.Razor/Bison.Razor.csproj``` should be used instead. 
 
 
 ### How to run test suite locally
@@ -188,4 +205,3 @@ For this project we used some different LLM's, Copilot and Claude.
 LLM's were used in mixed ways across our project group. They were mostly used to support the development. Their use was mainly finding and explaining different errors, features and tasks. In such cases they helped in gaining a greater understanding of systems we were not yet familiar with like Microsoft Azure or playwright.
 The limited times LLM's created generated code, was to create guidelines to help a solution along. Generated code was never the end code, but setup for the end result.
 The LLM's was useful in the sense that it helped getting over problems that felt like harsher roadbumps and when we were not able to contact a TA quickly, LLM's were useful to get a greater understanding of the project as a whole. LLM's sped up the process in using systems we were unfamliar with, for writing code it is hard to say whether or not LLM's sped up the process, as we rarely used them to generate code.
- 
