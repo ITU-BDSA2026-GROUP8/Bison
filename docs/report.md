@@ -41,7 +41,7 @@ public abstract class Post
 The ```Author``` class is the user. It inherits IdentityUser from the ```Microsoft.AspNetCore.Identity```, library and has one field, ```Post```, being a list of its Posts.
 The ```Taxon``` class represents different species. Taxa form a tree through parent to children, and ```IsSubTaxon``` checks whether a taxon lies under another. The tree is used for taxon filter.
 
-![domain-model](https://hackmd.io/_uploads/ryVsQtMZXg.png)
+![alt text](images/domain-model.png)
 *Figure 1: The classes of the domain model and their relations.*
 
 
@@ -53,7 +53,7 @@ Our Bison application follows the onion architecture *(Figure 2)*. The solution 
 2. ```Bison.Infrastructure```, which depends on 
 3. ```Bison.Core```, which then does not depend on any other project, and is where core code and data is executed.
 
-![Architecture](https://hackmd.io/_uploads/Sk8ee_IZ7e.png)
+![alt text](images/Architecture.png)
 
 *Figure 2: The layers of Bison and which code resides in each layer.*
 
@@ -67,7 +67,7 @@ Our Bison application follows the onion architecture *(Figure 2)*. The solution 
 ### Architecture of deployed application
 
 Bison is deployed to Azure App Service. Figure 3 shows how the deployed application is structured.
-![deployment](https://hackmd.io/_uploads/rJpDcsGbme.png)
+![alt text](images/deployment.png)
 *Figure 3: Deployment diagram of Bison.*
 
 Users browser sends a HTTPS request to our Azure web app, that runs in Azure App Service. The web app contains the deployed code ```Bison.Core``` ```Bison.Infrastructure``` ```Bison.Razor``` as well as its own version of our SQLite database file```Bison.db```. The webapp reads and writes data through EF Core in ```Bison.db```. Login uses GitHub OAuth, which redirects the browser to GitHub, and the web app communicates with GitHub over HTTPS to complete the login.
@@ -80,7 +80,7 @@ All Users start on the starting page `Public`, where the first 32 posts can be s
 - Press on a username or add the username to the url to go to the `User Timeline` page for the chosen user. 
 - Press the “see observation details”  button or add to the url `/ob/` with the post’s id to open the “observation” page for the chosen post.
 
-All options can be found in figure 4. ![non-authorized user](https://hackmd.io/_uploads/SkhYAsB-Xg.png)
+All options can be found in figure 4. ![alt text](images/non-authorized%20user.png)
 *Figure 4: Use case diagram of non authorized user.*
 
 
@@ -93,14 +93,14 @@ Authenticated users are able to,
 - Press the “About Me” button or add to the url `/About_Me/` followed by their username to go to their `AboutMe` page. There they can press Delete User Button to delete their account and all their data, this will trigger a confirm pop-up. 
 
 The options for an authorized user can be seen in figure 5. 
-![Authorized user](https://hackmd.io/_uploads/HyqWF8IZml.png)
+![alt text](images/Authorized%20user.png)
 *Figure 5: Use case diagram of authorized user.*
 
 
 
 ### Sequence of functionality
 In the following sequence diagram, the flow of messages and data is visualized. It shows methods and processes used, in the request, accessing the website.
-![Sequence Diagram1](https://hackmd.io/_uploads/HkGPZg8WQx.jpg)
+![alt text](images/Sequence%20Diagram1.jpg)
 *Figure 6: Flow of messages and data for an unauthorized user to get public observations.*
 
 ### Own feature
@@ -129,22 +129,23 @@ We have 3 main workflows ilustrated in the 3 acitvity diagrams.
 The first diagram *(figure 7)*, shows our workflow when we try to push onto master or merge pull requests to master. 
 
 The workflow starts with running dotnet restore and then dotnet build. If both succeed, then it starts the test process by installing playwright browsers for our end to end tests. After that the tests are run the workflow reads the client id and secret from the github organisation connected to the repository. If the tests passed, then it will deploy if we push from master, or if the process was started because of pull request merge. The deployment can be seen in more detail in *figure 8*.
-![Build and test](https://hackmd.io/_uploads/rkSyDuHWmg.jpg)
+![alt text](images/Build%20and%20test.png)
 *Figure: 7 Build and test of Bison*
 
 The deployment *(figure 8)* is what lies under the rake symbol. Deployment starts with checkout to copy the code from the github repository to the ubuntu virtual machine. There it then sets up DOTNET Core, dotnet build, and then it publishes. After the workflow has published, it then uploads the resulting folders used in the deployment. In the deployment it downloads the folder and then deploys that to Azure. 
 
-![Deploy](https://hackmd.io/_uploads/B1wmd_BbXl.jpg)
+![alt text](images/Deploy.png)
 *Figure 8: Deployment of Bison to Azure*
 
 
 The realease for Bison works in much the same way as the deployment but instead, of downloading the artifacts to deploy them it just zip the aritfacts and uploads them for users to download. These steps can be seen in *figure 9*. The Zip step shown is actually zipping 3 times for different operating system in this case Windows, macOSn and Linux. 
-![Release](https://hackmd.io/_uploads/SygqGD8-Qx.png)
+![alt text](images/Release.png)
 *Figure 9: The activity diagram of releasing Bison*
 
 
 
 ### Team work
+![alt text](images/Project_board.png)
 There is some part of the code we wanted to improve. These parts are still up as issues and are the following,
 - A feature to change a user’s username 
 - Fixing the timestamp for proposals to not show nano seconds
