@@ -47,6 +47,10 @@ public class ObservationService : IObservationService
     {
         _repo.DeleteCommentsFromAuthor(author);
     }
+    public List<ProposalDTO> GetProposalsFromAuthor(string Author)
+    {
+        return _repo.GetProposalsFromAuthor(Author);
+    }
     public Author GetAuthor(string author)
     {
         return _repo.GetAuthor(author);

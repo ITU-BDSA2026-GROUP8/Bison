@@ -53,6 +53,9 @@ public class PostRepository : IPostRepository
     public void AnonimisizeAuthor(string author)
     {
         var authors = _context.Authors;
+        var proposals=_context.Proposals
+        .Include(proposal=> proposal.Author)
+        .Where(proposal=>proposal.Author.UserName==author);
         var obs = _context.Observations
         .Include(observation => observation.Author)
         .Where(observation => observation.Author.UserName == author);
@@ -72,6 +75,13 @@ public class PostRepository : IPostRepository
         {
             AnonymousAuthor.UserName = "anonymous";
         }
+        foreach (Proposal proposal in proposals)
+        {
+            if (proposal.Author.UserName == author)
+            {
+                proposal.Author= AnonymousAuthor;
+            }
+        }
         foreach (Observation ob in obs)
         {
             if (ob.Author.UserName == author)
@@ -86,6 +96,7 @@ public class PostRepository : IPostRepository
                 com.Author = AnonymousAuthor;
             }
         }
+        
         _context.SaveChanges();
     }
 
@@ -137,6 +148,16 @@ public class PostRepository : IPostRepository
         );
         if (postAuthor.UserName != null) _context.SaveChanges();
     }
+    public List<ProposalDTO> GetProposalsFromAuthor(string Author)
+    {
+       return _context.Proposals
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.taxon)
+            .Where(proposal => proposal.Author.UserName == Author)
+            .OrderBy(proposal => proposal.Timestamp)
+            .Select(proposal => helper.createProposalDTO(proposal.Author.UserName, proposal.Id, proposal.taxon.DanishVernacularName, proposal.Timestamp.ToString())).ToList();
+    }
+
     public void StoreObservation(string author, string message, string location, string? imageUrl, string? imageLicense)
     {
 

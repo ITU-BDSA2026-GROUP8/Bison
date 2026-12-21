@@ -71,9 +71,24 @@
                             </li>
                         }
                     </ul>
+                    <h3>Proposals</h3>
+                    <ul id="messagelist" class="observations">
+                        @foreach (var proposal in Model.Proposals)
+                        {
+                            <li>
+                                <p>
+                                    @proposal.DanishVernacularName
+                                    <small>&mdash; proposed by @proposal.Author at @proposal.TimeStamp</small>
+
+                                    
+                                </p>
+                            </li>
+                        }
+                    </ul>
                 }
                 <form method="post" asp-route-id="@User.Identity.ToString()" asp-area="Identity">
                     <label asp-for="Anonymisize">Anonymisize</label>
+                    	<input id="checkbox" asp-for="Anonymisize" />
                     <button onclick="return confirm('Are you sure you want to delete your user?');"
                             class="btn btn-sm btn-danger">Delete User</button>
                 </form>
