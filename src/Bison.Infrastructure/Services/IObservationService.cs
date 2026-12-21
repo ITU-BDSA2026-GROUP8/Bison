@@ -1,4 +1,5 @@
 using Bison.Core.DTOs;
+using Bison.Core.Models;
 
 namespace Bison.Infrastructure.Services;
 
@@ -27,4 +28,5 @@ public interface IObservationService
     public void AnonimisizeAuthor(string author);
     public List<ProposalDTO> GetProposalsFromAuthor(string Author);
 
+    public Author GetAuthor(string Author);
 }

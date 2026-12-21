@@ -12,7 +12,7 @@
         <strong>
             @if (Model.Observation.Author != null)
             {
-                <a href="/@Model.Observation.Author.UserName">@Model.Observation.Author.UserName</a>
+                <a href="/@Model.Observation.Author">@Model.Observation.Author</a>
             }
             else
             {
@@ -27,7 +27,7 @@
             <a> Edited</a>
         }
 
-        @if (User.Identity?.IsAuthenticated == true && Model.Observation.Author?.UserName == User.Identity.Name)
+        @if (User.Identity?.IsAuthenticated == true && Model.Observation.Author == User.Identity.Name)
         {
             <div class="post-actions" style="display: flex; flex-direction: row; align-items: flex-start; gap: 8px;">
                 <form method="post">
@@ -77,7 +77,7 @@
     else
     {
         @Model._Taxon.DanishVernacularName
-        @if (User.Identity?.IsAuthenticated == true && Model.Observation.Author?.UserName == User.Identity.Name)
+        @if (User.Identity?.IsAuthenticated == true && Model.Observation.Author == User.Identity.Name)
         {
             <form method="post">
                 <div class="taxonEdit">
@@ -112,7 +112,7 @@
     {
         <em>There are no Proposals for this observation yet.</em>
     }
-    @if (User.Identity.Name != Model.Observation.Author.UserName)
+    @if (User.Identity.Name != Model.Observation.Author)
     {
         <form method="post">
             <div class="observationbox">

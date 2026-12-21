@@ -1,5 +1,6 @@
 
 using Bison.Core.DTOs;
+using Bison.Core.Models;
 using Bison.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore.Query;
 
@@ -50,6 +51,11 @@ public class ObservationService : IObservationService
     {
         return _repo.GetProposalsFromAuthor(Author);
     }
+    public Author GetAuthor(string author)
+    {
+        return _repo.GetAuthor(author);
+    }
+
 
     public List<CommentDTO> GetCommentsForObservation(int id)
     {

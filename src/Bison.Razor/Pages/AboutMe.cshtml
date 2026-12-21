@@ -18,13 +18,13 @@
                 {
                     @if (Model.Observations.Any())
                     {
-                        @if (Model.Observations.Last().Author.Email != null && Model.CurrentPage < 2)
+                        @if (Model.Author.Email != null && Model.CurrentPage < 2)
                         {
-                            <h3>Email: @Model.Observations.First().Author.Email</h3>
+                            <h3>Email: @Model.Author.Email</h3>
                         }
-                        @if (Model.Observations.First().Author.PhoneNumber != null && Model.CurrentPage < 2)
+                        @if (Model.Author.PhoneNumber != null && Model.CurrentPage < 2)
                         {
-                            <h3>Phone Number: @Model.Observations.First().Author.PhoneNumber</h3>
+                            <h3>Phone Number: @Model.Author.PhoneNumber</h3>
                         }
                         
 
@@ -35,7 +35,7 @@
                                 <li>
                                     <p>
                                         <strong>
-                                            <a href="/@obs.Author.UserName">@obs.Author.UserName</a>
+                                            <a href="/@obs.Author">@obs.Author</a>
                                         </strong>
                                         @obs.Text
                                         <small>&mdash; @obs.Location</small>
@@ -98,7 +98,7 @@
             }
             else
             {
-                <h3> Only authenticated users can se this page</h3>
+                <h3> Only authenticated users can see this page</h3>
             }
 
         </strong>

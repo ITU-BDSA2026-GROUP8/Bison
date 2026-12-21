@@ -177,8 +177,8 @@ public class Playwright : PageTest
 
         //Expect that the user is deleted
 
-        var deletedUser = Page.GetByText("Only authenticated users can se this page");
-        await Expect(deletedUser).ToHaveTextAsync("Only authenticated users can se this page");
+        var deletedUser = Page.GetByText("Only authenticated users can see this page");
+        await Expect(deletedUser).ToHaveTextAsync("Only authenticated users can see this page");
     }
 
     [Test]
@@ -268,8 +268,8 @@ public class Playwright : PageTest
 
         //Expect that the user is deleted
 
-        var deletedUser = Page.GetByText("Only authenticated users can se this page");
-        await Expect(deletedUser).ToHaveTextAsync("Only authenticated users can se this page");
+        var deletedUser = Page.GetByText("Only authenticated users can see this page");
+        await Expect(deletedUser).ToHaveTextAsync("Only authenticated users can see this page");
     }
 
     [Test]
@@ -373,8 +373,8 @@ public class Playwright : PageTest
 
         //Expect that the user is deleted
 
-        var deletedUser = Page.GetByText("Only authenticated users can se this page");
-        await Expect(deletedUser).ToHaveTextAsync("Only authenticated users can se this page");
+        var deletedUser = Page.GetByText("Only authenticated users can see this page");
+        await Expect(deletedUser).ToHaveTextAsync("Only authenticated users can see this page");
 
     }
 
