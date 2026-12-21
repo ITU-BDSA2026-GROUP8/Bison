@@ -1,9 +1,13 @@
 # Bison
 
-In week 3 we need to setup our workflow to automate building, testing and publishing. 
+BisonBook, is an application where users can post about all the birds that they see.
 
-We also need to add testing for our to projects Bison.CLI and SimpleDB.
+It is hosted on Azure, but you can also run it locally though you wont be able to see what other poeple post.
 
-We need to make the CSVDataBase adhere to the singleton desgin patern.
+The frontend is made with razor pages and the backend is written in C#. 
 
-And finaly we need to add a locations feature to Observations.
+The project is meant as a learning process for our group to learn good software engineering 
+principles.
+
+The website can be found at the link: https://bdsagroup8bison2.azurewebsites.net/
+
